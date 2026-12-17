@@ -13,6 +13,7 @@ title: "Activity 3: meta-regression and publication bias"
 pacman::p_load(tidyverse,   # data handling and plots
                metafor,     # meta-analysis
                orchaRd,     # orchard and bubble plots, I2, R2
+               metaAidR,    # make_VCV_matrix() for shared controls
                ape,         # phylogenetic trees
                patchwork)   # put ggplots side by side
 
@@ -58,18 +59,15 @@ contrast_es$inv_sqrt_n <- sqrt(1 / contrast_es$n_tilde)
 contrast_es$year_c     <- contrast_es$study_year - mean(contrast_es$study_year)   # centred year
 
 # Shared-control V matrix (same as Activity 2)
-contrast_es$cov_c <- contrast_es$control_sd^2 /
-  (contrast_es$control_n * contrast_es$control_mean^2)
-
-k <- nrow(contrast_es)
-V <- diag(contrast_es$vi)
-for (i in 1:k) {
-  for (j in 1:k) {
-    if (i != j & contrast_es$comparison_ID[i] == contrast_es$comparison_ID[j]) {
-      V[i, j] <- contrast_es$cov_c[i]
-    }
-  }
-}
+V <- metaAidR::make_VCV_matrix(data = contrast_es,
+                               V = "vi",                    # column with the sampling variances
+                               cluster = "comparison_ID",   # rows with the same value share a control
+                               m = "control_mean",          # control group mean ...
+                               sd = "control_sd",           # ... standard deviation ...
+                               n = "control_n",             # ... and sample size
+                               type = "vcv",                # return a (co)variance matrix
+                               vcal = "ROM",                # covariance formula for lnRR
+                               obs = "es_ID")               # effect size ID
 
 # Phylogenetic correlation matrix (same as Activity 2)
 tree <- ape::read.tree(here::here("data", "sim_tree.tre"))

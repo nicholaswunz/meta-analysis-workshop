@@ -13,6 +13,7 @@ title: "Activity 2: multilevel and phylogenetic meta-analysis"
 pacman::p_load(tidyverse,   # data handling and plots
                metafor,     # meta-analysis
                orchaRd,     # orchard plots and I2
+               metaAidR,    # make_VCV_matrix() for shared controls
                ape)         # phylogenetic trees
 
 # Workshop colours and plot style
@@ -96,37 +97,37 @@ The overall lnRR is `r sprintf("%.3f", model1$b[1])` (95% CI `r sprintf("%.3f", 
 
 **Why:** rows with the same `comparison_ID` were compared with the **same control group**. If that control mean is too low by chance, all those effect sizes are too high together, so their sampling errors are correlated. Model 1 ignored this.
 
-**What to do:** build a matrix **V** with one row and one column per effect size (50 × 50):
+**What to do:** build a sampling (co)variance matrix **V** with one row and one column per effect size (50 × 50), exactly as in the shared-controls example on the [Non-independence](../models/non-independence.qmd) page:
 
 1. **Diagonal** (row *i*, column *i*): the sampling variance of effect size *i* (`vi`).
-2. **Off-diagonal** (row *i*, column *j*): if *i* and *j* share a control group, put the control group's contribution to the variance, $SD_{2}^2 / (M^2_{2}N_{2})$ (group 2 = control); otherwise put 0.
+2. **Off-diagonal** (row *i*, column *j*): if *i* and *j* share a control group, the covariance between their sampling errors, which for lnRR is the control group's part of the sampling variance, $SD_{2}^2 / (M^2_{2}N_{2})$ (group 2 = control); otherwise 0.
 
-Steps in R:
+The `make_VCV_matrix()` function from the `metaAidR` package does all of this for you. Give it:
 
-1. Calculate the control-group term for every row and store it in a new column `cov_c`.
-2. Start with a matrix that only has `vi` on the diagonal: `V <- diag(contrast_es$vi)`.
-3. Loop over every pair of rows. If they are different rows **and** have the same `comparison_ID`, fill in `cov_c`.
+- `data = contrast_es`;
+- `V = "vi"`: the column with the sampling variances;
+- `cluster = "comparison_ID"`: rows with the same value share a control group;
+- `m = "control_mean"`, `sd = "control_sd"`, `n = "control_n"`: the mean, SD and sample size of the shared control group;
+- `type = "vcv"` (return a (co)variance matrix) and `vcal = "ROM"` (use the covariance formula for lnRR);
+- `obs = "es_ID"`: the effect size ID.
+
+Save the result as `V`, and look at its top-left corner with `round(V[1:6, 1:6], 4)`.
 
 ::: {.callout-tip collapse="true"}
 ## 💡 Solution
 ```{r}
 #| label: V
-# 1. Control-group part of the sampling variance (shared by rows with the same control)
-contrast_es$cov_c <- contrast_es$control_sd^2 /
-  (contrast_es$control_n * contrast_es$control_mean^2)
-
-# 2. Start with the sampling variances on the diagonal and zeros everywhere else
-k <- nrow(contrast_es)
-V <- diag(contrast_es$vi)
-
-# 3. Fill in the covariance for every pair of rows that share a control group
-for (i in 1:k) {
-  for (j in 1:k) {
-    if (i != j & contrast_es$comparison_ID[i] == contrast_es$comparison_ID[j]) {
-      V[i, j] <- contrast_es$cov_c[i]
-    }
-  }
-}
+# Build the V matrix: sampling variances on the diagonal, and
+# covariances between effect sizes that share a control in the off-diagonals
+V <- metaAidR::make_VCV_matrix(data = contrast_es,
+                               V = "vi",                    # column with the sampling variances
+                               cluster = "comparison_ID",   # rows with the same value share a control
+                               m = "control_mean",          # control group mean ...
+                               sd = "control_sd",           # ... standard deviation ...
+                               n = "control_n",             # ... and sample size
+                               type = "vcv",                # return a (co)variance matrix
+                               vcal = "ROM",                # covariance formula for lnRR
+                               obs = "es_ID")               # effect size ID
 
 # Check: how many pairs of effect sizes share a control? (each pair appears twice in V)
 sum(V[upper.tri(V)] != 0)
