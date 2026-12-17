@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Activity 2: multilevel and phylogenetic meta-analysis – Meta-analysis in Comparative Physiology</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../activities/activity-3-meta-regression.html" rel="next">
+<link href="../activities/activity-1-effect-sizes.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e21500bb30e7ce080c64316834ee3be8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-02088c4ff6f3d0ad3cca4befda5e3583.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+</head>
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark"><div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Meta-analysis in Comparative Physiology</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+<li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../setup.html"> 
+<span class="menu-text">Setup</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../foundations/what-is-meta-analysis.html"> 
+<span class="menu-text">Foundations</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../models/fixed-random-multilevel.html"> 
+<span class="menu-text">Models</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../advanced/meta-regression.html"> 
+<span class="menu-text">Advanced</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../activities/activity-1-effect-sizes.html"> 
+<span class="menu-text">Activity</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-resources" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Resources</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-resources">
+<li>
+    <a class="dropdown-item" href="../resources/brms-companion.html">
+ <span class="dropdown-text">brms companion: Bayesian versions of every model</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../resources/data-dictionary.html">
+ <span class="dropdown-text">Data dictionary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../resources/references.html">
+ <span class="dropdown-text">References</span></a>
+  </li>  
+    </ul>
+</li>
+</ul>
+<ul class="navbar-nav navbar-nav-scroll ms-auto">
+<li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/nicholaswunz/meta-analysis-workshop"> <i class="bi bi-github" role="img" aria-label="GitHub repository">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+</div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav><nav class="quarto-secondary-nav"><div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../activities/activity-1-effect-sizes.html">Activities</a></li><li class="breadcrumb-item"><a href="../activities/activity-2-multilevel.html">Activity 2: Multilevel models</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav></header><!-- content --><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto"><div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Meta-analysis Workshop</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../setup.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Setup before workshop</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../foundations/what-is-meta-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">What is meta-analysis?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../foundations/systematic-review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Systematic review &amp; search</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../foundations/effect-sizes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Effect sizes</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Models &amp; non-independence</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../models/fixed-random-multilevel.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Fixed, random &amp; multilevel models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../models/heterogeneity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Heterogeneity</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../models/non-independence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Complex non-independence</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Meta-regression, bias &amp; advanced topics</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../advanced/meta-regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Multilevel meta-regression</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../advanced/publication-bias.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Publication bias</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../advanced/variability-location-scale.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Advanced: variability &amp; location-scale</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../advanced/phylo-spatial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Advanced: phylogenetic &amp; spatial</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Activities</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../activities/activity-1-effect-sizes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Activity 1: Effect sizes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../activities/activity-2-multilevel.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Activity 2: Multilevel models</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../activities/activity-3-meta-regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Activity 3: Meta-regression &amp; bias</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Resources</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">
+<li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/brms-companion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">brms companion: Bayesian versions of every model</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/data-dictionary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data dictionary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+</li>
+    </ul>
+</div>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">On this page</h2>
+   
+  <ul>
+<li><a href="#prepare-the-data" id="toc-prepare-the-data" class="nav-link active" data-scroll-target="#prepare-the-data">Prepare the data</a></li>
+  <li><a href="#task-1-multilevel-model-model-1" id="toc-task-1-multilevel-model-model-1" class="nav-link" data-scroll-target="#task-1-multilevel-model-model-1">Task 1 – Multilevel model (Model 1)</a></li>
+  <li>
+<a href="#task-2-shared-controls-and-phylogeny-model-2" id="toc-task-2-shared-controls-and-phylogeny-model-2" class="nav-link" data-scroll-target="#task-2-shared-controls-and-phylogeny-model-2">Task 2 – Shared controls and phylogeny (Model 2)</a>
+  <ul class="collapse">
+<li><a href="#step-1-the-sampling-variancecovariance-matrix-v" id="toc-step-1-the-sampling-variancecovariance-matrix-v" class="nav-link" data-scroll-target="#step-1-the-sampling-variancecovariance-matrix-v">Step 1 – The sampling variance–covariance matrix (V)</a></li>
+  <li><a href="#step-2-the-phylogenetic-correlation-matrix-a" id="toc-step-2-the-phylogenetic-correlation-matrix-a" class="nav-link" data-scroll-target="#step-2-the-phylogenetic-correlation-matrix-a">Step 2 – The phylogenetic correlation matrix (A)</a></li>
+  <li>
+<a href="#step-3-fit-model-2" id="toc-step-3-fit-model-2" class="nav-link" data-scroll-target="#step-3-fit-model-2">Step 3 – Fit Model 2</a>
+  <ul class="collapse">
+<li><a href="#how-do-model-1-and-model-2-differ" id="toc-how-do-model-1-and-model-2-differ" class="nav-link" data-scroll-target="#how-do-model-1-and-model-2-differ">How do Model 1 and Model 2 differ?</a></li>
+  </ul>
+</li>
+  </ul>
+</li>
+  <li><a href="#task-3-heterogeneity-across-all-random-effects" id="toc-task-3-heterogeneity-across-all-random-effects" class="nav-link" data-scroll-target="#task-3-heterogeneity-across-all-random-effects">Task 3 – Heterogeneity across all random effects</a></li>
+  <li><a href="#task-4-write-a-results-section-for-model-2" id="toc-task-4-write-a-results-section-for-model-2" class="nav-link" data-scroll-target="#task-4-write-a-results-section-for-model-2">Task 4 – Write a results section for Model 2</a></li>
+  <li><a href="#task-5-orchard-plot-of-model-2" id="toc-task-5-orchard-plot-of-model-2" class="nav-link" data-scroll-target="#task-5-orchard-plot-of-model-2">Task 5 – Orchard plot of Model 2</a></li>
+  </ul><div class="toc-actions"><ul><li><a href="https://github.com/nicholaswunz/meta-analysis-workshop/blob/main/activities/activity-2-multilevel.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/nicholaswunz/meta-analysis-workshop/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../activities/activity-1-effect-sizes.html">Activities</a></li><li class="breadcrumb-item"><a href="../activities/activity-2-multilevel.html">Activity 2: Multilevel models</a></li></ol></nav><div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">Activity 2: multilevel and phylogenetic meta-analysis</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header><div class="session-banner practical">
+<p><strong>Activity.</strong> We now analyse the simulated <strong>contrast</strong> dataset (effect of experimental warming on physiological rates, lnRR) properly, accounting for the structure in the data. Try each step before opening the 💡 <em>Solution</em> boxes.</p>
+</div>
+<div class="cell">
+<details open="" class="code-fold"><summary>Show / hide code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Load packages</span></span>
+<span><span class="fu">pacman</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/pacman/man/p_load.html">p_load</a></span><span class="op">(</span><span class="va">tidyverse</span>,   <span class="co"># data handling and plots</span></span>
+<span>               <span class="va">metafor</span>,     <span class="co"># meta-analysis</span></span>
+<span>               <span class="va">orchaRd</span>,     <span class="co"># orchard plots and I2</span></span>
+<span>               <span class="va">metaAidR</span>,    <span class="co"># make_VCV_matrix() for shared controls</span></span>
+<span>               <span class="va">ape</span><span class="op">)</span>         <span class="co"># phylogenetic trees</span></span>
+<span></span>
+<span><span class="co"># Workshop colours and plot style</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/source.html">source</a></span><span class="op">(</span><span class="fu">here</span><span class="fu">::</span><span class="fu"><a href="https://here.r-lib.org/reference/here.html">here</a></span><span class="op">(</span><span class="st">"R"</span>, <span class="st">"theme_workshop.R"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<section id="prepare-the-data" class="level1"><h1>Prepare the data</h1>
+<p>Run this chunk. It calculates lnRR exactly as in <a href="../activities/activity-1-effect-sizes.html">Activity 1</a> and adds two ID columns that the random effects need:</p>
+<ul>
+<li>
+<code>es_ID</code>: a unique number for every row (effect size);</li>
+<li>
+<code>phylo</code>: a copy of the <code>species</code> column. We need two species columns because species will appear twice in Model 2: once as an ordinary random effect and once linked to the phylogeny.</li>
+</ul>
+<div class="cell">
+<details open="" class="code-fold"><summary>Show / hide code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Read in the simulated contrast data</span></span>
+<span><span class="va">contrast_dat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.csv</a></span><span class="op">(</span><span class="fu">here</span><span class="fu">::</span><span class="fu"><a href="https://here.r-lib.org/reference/here.html">here</a></span><span class="op">(</span><span class="st">"data"</span>, <span class="st">"sim_contrast.csv"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># lnRR (yi) and its sampling variance (vi), as in Activity 1</span></span>
+<span><span class="va">contrast_es</span> <span class="op">&lt;-</span> <span class="fu">metafor</span><span class="fu">::</span><span class="fu"><a href="https://wviechtb.github.io/metafor/reference/escalc.html">escalc</a></span><span class="op">(</span>measure <span class="op">=</span> <span class="st">"ROM"</span>,</span>
+<span>                               m1i <span class="op">=</span> <span class="va">treatment_mean</span>,     <span class="co"># group 1 = treatment</span></span>
+<span>                               sd1i <span class="op">=</span> <span class="va">treatment_sd</span>,</span>
+<span>                               n1i <span class="op">=</span> <span class="va">treatment_n</span>,</span>
+<span>                               m2i <span class="op">=</span> <span class="va">control_mean</span>,       <span class="co"># group 2 = control</span></span>
+<span>                               sd2i <span class="op">=</span> <span class="va">control_sd</span>,</span>
+<span>                               n2i <span class="op">=</span> <span class="va">control_n</span>,</span>
+<span>                               data <span class="op">=</span> <span class="va">contrast_dat</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">contrast_es</span><span class="op">$</span><span class="va">es_ID</span> <span class="op">&lt;-</span> <span class="fl">1</span><span class="op">:</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">contrast_es</span><span class="op">)</span>       <span class="co"># one ID per effect size</span></span>
+<span><span class="va">contrast_es</span><span class="op">$</span><span class="va">phylo</span> <span class="op">&lt;-</span> <span class="va">contrast_es</span><span class="op">$</span><span class="va">species</span>       <span class="co"># copy of species for the phylogenetic effect</span></span>
+<span></span>
+<span><span class="co"># How many effect sizes, studies, species and control groups?</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">contrast_es</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 50</code></pre>
+</div>
+<details open="" class="code-fold"><summary>Show / hide code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="va">contrast_es</span><span class="op">$</span><span class="va">study_ID</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 24</code></pre>
+</div>
+<details open="" class="code-fold"><summary>Show / hide code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="va">contrast_es</span><span class="op">$</span><span class="va">species</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 13</code></pre>
+</div>
+<details open="" class="code-fold"><summary>Show / hide code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/length.html">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="va">contrast_es</span><span class="op">$</span><span class="va">comparison_ID</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 33</code></pre>
+</div>
+</div>
+<hr></section><section id="task-1-multilevel-model-model-1" class="level1"><h1>Task 1 – Multilevel model (Model 1)</h1>
+<p><strong>Goal:</strong> estimate the overall effect of warming while accounting for several effect sizes coming from the same study, using random effects for <code>study_ID</code> and <code>es_ID</code>.</p>
+<p><strong>What to do:</strong></p>
+<ol type="1">
+<li>Use <code>rma.mv()</code> (not <code>rma()</code>). Give it the effect sizes (<code>yi = yi</code>), the sampling variances (<code>V = vi</code>) and the data.</li>
+<li>Add two random effects with <code>random = list(~ 1 | study_ID, ~ 1 | es_ID)</code>. The first captures differences <strong>between</strong> studies, the second differences <strong>within</strong> studies.</li>
+<li>Also add <code>test = "t"</code> and <code>dfs = "contain"</code>, which give more honest confidence intervals when there are few studies.</li>
+<li>Save the model as <code>model1</code> and print it with <code>summary(model1)</code>. Find the overall <code>estimate</code> and its 95% CI (<code>ci.lb</code>, <code>ci.ub</code>).</li>
+<li>Convert the estimate to a % change: <span class="math inline">\(100 \times (e^{\text{lnRR}} - 1)\)</span>. Tip: <code>predict(model1, transf = function(x) 100 * (exp(x) - 1))</code> converts the estimate and CI in one go.</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>💡 Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<details open="" class="code-fold"><summary>Show / hide code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">model1</span> <span class="op">&lt;-</span> <span class="fu">metafor</span><span class="fu">::</span><span class="fu"><a href="https://wviechtb.github.io/metafor/reference/rma.mv.html">rma.mv</a></span><span class="op">(</span>yi <span class="op">=</span> <span class="va">yi</span>,</span>
+<span>                          V <span class="op">=</span> <span class="va">vi</span>,</span>
+<span>                          random <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="op">~</span> <span class="fl">1</span> <span class="op">|</span> <span class="va">study_ID</span>,   <span class="co"># between-study differences</span></span>
+<span>                                        <span class="op">~</span> <span class="fl">1</span> <span class="op">|</span> <span class="va">es_ID</span><span class="op">)</span>,     <span class="co"># within-study differences</span></span>
+<span>                          test <span class="op">=</span> <span class="st">"t"</span>,</span>
+<span>                          dfs <span class="op">=</span> <span class="st">"contain"</span>,</span>
+<span>                          data <span class="op">=</span> <span class="va">contrast_es</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">model1</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>#&gt; 
+#&gt; Multivariate Meta-Analysis Model (k = 50; method: REML)
+#&gt; 
+#&gt;   logLik  Deviance       AIC       BIC      AICc   
+#&gt;   9.1875  -18.3750  -12.3750   -6.6996  -11.8417   
+#&gt; 
+#&gt; Variance Components:
+#&gt; 
+#&gt;             estim    sqrt  nlvls  fixed    factor 
+#&gt; sigma^2.1  0.0235  0.1532     24     no  study_ID 
+#&gt; sigma^2.2  0.0155  0.1245     50     no     es_ID 
+#&gt; 
+#&gt; Test for Heterogeneity:
+#&gt; Q(df = 49) = 332.9048, p-val &lt; .0001
+#&gt; 
+#&gt; Model Results:
+#&gt; 
+#&gt; estimate      se    tval  df    pval   ci.lb   ci.ub      
+#&gt;   0.2504  0.0399  6.2790  23  &lt;.0001  0.1679  0.3329  *** 
+#&gt; 
+#&gt; ---
+#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+<details open="" class="code-fold"><summary>Show / hide code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Estimate and 95% CI as % change</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">model1</span>, transf <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fl">100</span> <span class="op">*</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>#&gt; 
+#&gt;     pred   ci.lb   ci.ub    pi.lb   pi.ub 
+#&gt;  28.4514 18.2807 39.4967 -15.3147 94.8364</code></pre>
+</div>
+</div>
+<p>The overall lnRR is 0.250 (95% CI 0.168 to 0.333): on average, warming increased physiological rates by about 28%.</p>
+</div>
+</div>
+</div>
+<hr></section><section id="task-2-shared-controls-and-phylogeny-model-2" class="level1"><h1>Task 2 – Shared controls and phylogeny (Model 2)</h1>
+<p><strong>Goal:</strong> improve Model 1 by accounting for (a) effect sizes that share a control group and (b) the evolutionary relatedness of species.</p>
+<section id="step-1-the-sampling-variancecovariance-matrix-v" class="level2"><h2 class="anchored" data-anchor-id="step-1-the-sampling-variancecovariance-matrix-v">Step 1 – The sampling variance–covariance matrix (V)</h2>
+<p><strong>Why:</strong> rows with the same <code>comparison_ID</code> were compared with the <strong>same control group</strong>. If that control mean is too low by chance, all those effect sizes are too high together, so their sampling errors are correlated. Model 1 ignored this.</p>
+<p><strong>What to do:</strong> build a sampling (co)variance matrix <strong>V</strong> with one row and one column per effect size (50 × 50), exactly as in the shared-controls example on the <a href="../models/non-independence.html">Non-independence</a> page:</p>
+<ol type="1">
+<li>
+<strong>Diagonal</strong> (row <em>i</em>, column <em>i</em>): the sampling variance of effect size <em>i</em> (<code>vi</code>).</li>
+<li>
+<strong>Off-diagonal</strong> (row <em>i</em>, column <em>j</em>): if <em>i</em> and <em>j</em> share a control group, the covariance between their sampling errors, which for lnRR is the control group’s part of the sampling variance, <span class="math inline">\(SD_{2}^2 / (M^2_{2}N_{2})\)</span> (group 2 = control); otherwise 0.</li>
+</ol>
+<p>The <code>make_VCV_matrix()</code> function from the <code>metaAidR</code> package does all of this for you. Give it:</p>
+<ul>
+<li>
+<code>data = contrast_es</code>;</li>
+<li>
+<code>V = "vi"</code>: the column with the sampling variances;</li>
+<li>
+<code>cluster = "comparison_ID"</code>: rows with the same value share a control group;</li>
+<li>
+<code>m = "control_mean"</code>, <code>sd = "control_sd"</code>, <code>n = "control_n"</code>: the mean, SD and sample size of the shared control group;</li>
+<li>
+<code>type = "vcv"</code> (return a (co)variance matrix) and <code>vcal = "ROM"</code> (use the covariance formula for lnRR);</li>
+<li>
+<code>obs = "es_ID"</code>: the effect size ID.</li>
+</ul>
+<p>Save the result as <code>V</code>, and look at its top-left corner with <code>round(V[1:6, 1:6], 4)</code>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>💡 Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<details open="" class="code-fold"><summary>Show / hide code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Build the V matrix: sampling variances on the diagonal, and</span></span>
+<span><span class="co"># covariances between effect sizes that share a control in the off-diagonals</span></span>
+<span><span class="va">V</span> <span class="op">&lt;-</span> <span class="fu">metaAidR</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/metaAidR/man/make_VCV_matrix.html">make_VCV_matrix</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">contrast_es</span>,</span>
+<span>                               V <span class="op">=</span> <span class="st">"vi"</span>,                    <span class="co"># column with the sampling variances</span></span>
+<span>                               cluster <span class="op">=</span> <span class="st">"comparison_ID"</span>,   <span class="co"># rows with the same value share a control</span></span>
+<span>                               m <span class="op">=</span> <span class="st">"control_mean"</span>,          <span class="co"># control group mean ...</span></span>
+<span>                               sd <span class="op">=</span> <span class="st">"control_sd"</span>,           <span class="co"># ... standard deviation ...</span></span>
+<span>                               n <span class="op">=</span> <span class="st">"control_n"</span>,             <span class="co"># ... and sample size</span></span>
+<span>                               type <span class="op">=</span> <span class="st">"vcv"</span>,                <span class="co"># return a (co)variance matrix</span></span>
+<span>                               vcal <span class="op">=</span> <span class="st">"ROM"</span>,                <span class="co"># covariance formula for lnRR</span></span>
+<span>                               obs <span class="op">=</span> <span class="st">"es_ID"</span><span class="op">)</span>               <span class="co"># effect size ID</span></span>
+<span></span>
+<span><span class="co"># Check: how many pairs of effect sizes share a control? (each pair appears twice in V)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">V</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/lower.tri.html">upper.tri</a></span><span class="op">(</span><span class="va">V</span><span class="op">)</span><span class="op">]</span> <span class="op">!=</span> <span class="fl">0</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 21</code></pre>
+</div>
+<details open="" class="code-fold"><summary>Show / hide code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Look at the top-left corner of V</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">V</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">6</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">6</span><span class="op">]</span>, <span class="fl">4</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>#&gt;        1      2      3      4      5      6
+#&gt; 1 0.0091 0.0000 0.0000 0.0000 0.0000 0.0000
+#&gt; 2 0.0000 0.0124 0.0000 0.0000 0.0000 0.0000
+#&gt; 3 0.0000 0.0000 0.0024 0.0011 0.0000 0.0000
+#&gt; 4 0.0000 0.0000 0.0011 0.0026 0.0000 0.0000
+#&gt; 5 0.0000 0.0000 0.0000 0.0000 0.0023 0.0010
+#&gt; 6 0.0000 0.0000 0.0000 0.0000 0.0010 0.0026</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section><section id="step-2-the-phylogenetic-correlation-matrix-a" class="level2"><h2 class="anchored" data-anchor-id="step-2-the-phylogenetic-correlation-matrix-a">Step 2 – The phylogenetic correlation matrix (A)</h2>
+<p><strong>Why:</strong> closely related species are expected to respond more similarly than distantly related ones. Matrix <strong>A</strong> tells the model how related each pair of species is (1 = same species, 0 = no shared history).</p>
+<p><strong>What to do:</strong></p>
+<ol type="1">
+<li>Read the tree with <code>read.tree(here::here("data", "sim_tree.tre"))</code> and save it as <code>tree</code>.</li>
+<li>Check that every species in the data is in the tree: <code>setdiff(contrast_es$species, tree$tip.label)</code> should return <code>character(0)</code> (nothing missing).</li>
+<li>The tree has 15 species, but the data may have fewer. Keep only the species in the data with <code>keep.tip(tree, unique(contrast_es$species))</code>.</li>
+<li>Calculate <strong>A</strong> with <code>vcv(tree, corr = TRUE)</code>.</li>
+<li>Plot the tree with <code>plot(tree)</code>.</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>💡 Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<details open="" class="code-fold"><summary>Show / hide code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># 1. Read the tree</span></span>
+<span><span class="va">tree</span> <span class="op">&lt;-</span> <span class="fu">ape</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/ape/man/read.tree.html">read.tree</a></span><span class="op">(</span><span class="fu">here</span><span class="fu">::</span><span class="fu"><a href="https://here.r-lib.org/reference/here.html">here</a></span><span class="op">(</span><span class="st">"data"</span>, <span class="st">"sim_tree.tre"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># 2. Species in the data but not in the tree (must be empty!)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/sets.html">setdiff</a></span><span class="op">(</span><span class="va">contrast_es</span><span class="op">$</span><span class="va">species</span>, <span class="va">tree</span><span class="op">$</span><span class="va">tip.label</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>#&gt; character(0)</code></pre>
+</div>
+<details open="" class="code-fold"><summary>Show / hide code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># 3. Keep only the species that are in the data</span></span>
+<span><span class="va">tree</span> <span class="op">&lt;-</span> <span class="fu">ape</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/ape/man/drop.tip.html">keep.tip</a></span><span class="op">(</span><span class="va">tree</span>, <span class="fu"><a href="https://rdrr.io/r/base/unique.html">unique</a></span><span class="op">(</span><span class="va">contrast_es</span><span class="op">$</span><span class="va">species</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># 4. Phylogenetic correlation matrix</span></span>
+<span><span class="va">A</span> <span class="op">&lt;-</span> <span class="fu">ape</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/ape/man/vcv.phylo.html">vcv</a></span><span class="op">(</span><span class="va">tree</span>, corr <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">A</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, <span class="fl">2</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>#&gt;                        Danio_rerio Oncorhynchus_mykiss Gasterosteus_aculeatus
+#&gt; Danio_rerio                   1.00                0.47                   0.47
+#&gt; Oncorhynchus_mykiss           0.47                1.00                   0.54
+#&gt; Gasterosteus_aculeatus        0.47                0.54                   1.00
+#&gt; Xenopus_laevis                0.00                0.00                   0.00
+#&gt;                        Xenopus_laevis
+#&gt; Danio_rerio                         0
+#&gt; Oncorhynchus_mykiss                 0
+#&gt; Gasterosteus_aculeatus              0
+#&gt; Xenopus_laevis                      1</code></pre>
+</div>
+<details open="" class="code-fold"><summary>Show / hide code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># 5. Plot the tree</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">tree</span>, cex <span class="op">=</span> <span class="fl">0.85</span>, label.offset <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span>
+<span><span class="fu">ape</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/ape/man/add.scale.bar.html">add.scale.bar</a></span><span class="op">(</span>cex <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-tree" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-tree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="activity-2-multilevel_files/figure-html/fig-tree-1.png" class="img-fluid figure-img" width="1050">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tree-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The simulated vertebrate tree pruned to the species present in the contrast dataset. Branch lengths are approximate divergence times (Mya).
+</figcaption></figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section><section id="step-3-fit-model-2" class="level2"><h2 class="anchored" data-anchor-id="step-3-fit-model-2">Step 3 – Fit Model 2</h2>
+<p><strong>What to do:</strong> copy your Model 1 code and change three things:</p>
+<ol type="1">
+<li>Replace <code>V = vi</code> with <code>V = V</code> (the matrix from Step 1).</li>
+<li>Add two species random effects to the list: <code>~ 1 | species</code> (non-phylogenetic species differences) and <code>~ 1 | phylo</code> (phylogenetic differences).</li>
+<li>Tell <code>rma.mv()</code> that <code>phylo</code> should use matrix <strong>A</strong>: <code>R = list(phylo = A)</code>.</li>
+</ol>
+<p>Save it as <code>model2</code> and print it. In the <em>Variance Components</em> table, the <code>R</code> column should say <code>yes</code> for <code>phylo</code>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>💡 Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<details open="" class="code-fold"><summary>Show / hide code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">model2</span> <span class="op">&lt;-</span> <span class="fu">metafor</span><span class="fu">::</span><span class="fu"><a href="https://wviechtb.github.io/metafor/reference/rma.mv.html">rma.mv</a></span><span class="op">(</span>yi <span class="op">=</span> <span class="va">yi</span>,</span>
+<span>                          V <span class="op">=</span> <span class="va">V</span>,                             <span class="co"># full V matrix instead of vi</span></span>
+<span>                          random <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="op">~</span> <span class="fl">1</span> <span class="op">|</span> <span class="va">study_ID</span>,</span>
+<span>                                        <span class="op">~</span> <span class="fl">1</span> <span class="op">|</span> <span class="va">es_ID</span>,</span>
+<span>                                        <span class="op">~</span> <span class="fl">1</span> <span class="op">|</span> <span class="va">species</span>,       <span class="co"># non-phylogenetic species effect</span></span>
+<span>                                        <span class="op">~</span> <span class="fl">1</span> <span class="op">|</span> <span class="va">phylo</span><span class="op">)</span>,        <span class="co"># phylogenetic effect</span></span>
+<span>                          R <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>phylo <span class="op">=</span> <span class="va">A</span><span class="op">)</span>,               <span class="co"># link 'phylo' to the tree</span></span>
+<span>                          test <span class="op">=</span> <span class="st">"t"</span>,</span>
+<span>                          dfs <span class="op">=</span> <span class="st">"contain"</span>,</span>
+<span>                          data <span class="op">=</span> <span class="va">contrast_es</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">model2</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>#&gt; 
+#&gt; Multivariate Meta-Analysis Model (k = 50; method: REML)
+#&gt; 
+#&gt;   logLik  Deviance       AIC       BIC      AICc   
+#&gt;  12.6174  -25.2347  -15.2347   -5.7756  -13.8394   
+#&gt; 
+#&gt; Variance Components:
+#&gt; 
+#&gt;             estim    sqrt  nlvls  fixed    factor    R 
+#&gt; sigma^2.1  0.0043  0.0658     24     no  study_ID   no 
+#&gt; sigma^2.2  0.0140  0.1185     50     no     es_ID   no 
+#&gt; sigma^2.3  0.0080  0.0895     13     no   species   no 
+#&gt; sigma^2.4  0.0179  0.1337     13     no     phylo  yes 
+#&gt; 
+#&gt; Test for Heterogeneity:
+#&gt; Q(df = 49) = 297.3267, p-val &lt; .0001
+#&gt; 
+#&gt; Model Results:
+#&gt; 
+#&gt; estimate      se    tval  df    pval   ci.lb   ci.ub     
+#&gt;   0.2495  0.0776  3.2167  12  0.0074  0.0805  0.4186  ** 
+#&gt; 
+#&gt; ---
+#&gt; Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<section id="how-do-model-1-and-model-2-differ" class="level3"><h3 class="anchored" data-anchor-id="how-do-model-1-and-model-2-differ">How do Model 1 and Model 2 differ?</h3>
+<p>Compare the two printouts. Look at: (1) the <code>estimate</code>; (2) its <code>se</code> and 95% CI; (3) the <code>df</code> used for the <em>t</em>-test; (4) how much variance goes to <code>phylo</code> compared with <code>species</code>.</p>
+<p><em>Hint:</em> the phylogenetic heritability is <span class="math inline">\(H^2 = \sigma^2_{phylo} / (\sigma^2_{phylo} + \sigma^2_{species})\)</span>. You can get the variances with <code>model2$sigma2</code>; they are in the same order as your random-effects list.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>💡 Answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<details open="" class="code-fold"><summary>Show / hide code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Put the key numbers side by side</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>model    <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Model 1"</span>,    <span class="st">"Model 2"</span><span class="op">)</span>,</span>
+<span>           estimate <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">model1</span><span class="op">$</span><span class="va">b</span>,     <span class="va">model2</span><span class="op">$</span><span class="va">b</span><span class="op">)</span>,</span>
+<span>           se       <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">model1</span><span class="op">$</span><span class="va">se</span>,    <span class="va">model2</span><span class="op">$</span><span class="va">se</span><span class="op">)</span>,</span>
+<span>           ci_lb    <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">model1</span><span class="op">$</span><span class="va">ci.lb</span>, <span class="va">model2</span><span class="op">$</span><span class="va">ci.lb</span><span class="op">)</span>,</span>
+<span>           ci_ub    <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">model1</span><span class="op">$</span><span class="va">ci.ub</span>, <span class="va">model2</span><span class="op">$</span><span class="va">ci.ub</span><span class="op">)</span>,</span>
+<span>           df       <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">model1</span><span class="op">$</span><span class="va">ddf</span>,   <span class="va">model2</span><span class="op">$</span><span class="va">ddf</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div class="kable-table">
+<table class="caption-top table table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: left;">model</th>
+<th style="text-align: right;">estimate</th>
+<th style="text-align: right;">se</th>
+<th style="text-align: right;">ci_lb</th>
+<th style="text-align: right;">ci_ub</th>
+<th style="text-align: right;">df</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Model 1</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.040</td>
+<td style="text-align: right;">0.168</td>
+<td style="text-align: right;">0.333</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Model 2</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.078</td>
+<td style="text-align: right;">0.081</td>
+<td style="text-align: right;">0.419</td>
+<td style="text-align: right;">12</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<details open="" class="code-fold"><summary>Show / hide code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Variance components of Model 2: study, es, species, phylo</span></span>
+<span><span class="va">model2</span><span class="op">$</span><span class="va">sigma2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 0.00433 0.01403 0.00802 0.01787</code></pre>
+</div>
+<details open="" class="code-fold"><summary>Show / hide code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Phylogenetic heritability: phylo / (species + phylo)</span></span>
+<span><span class="va">H2</span> <span class="op">&lt;-</span> <span class="va">model2</span><span class="op">$</span><span class="va">sigma2</span><span class="op">[</span><span class="fl">4</span><span class="op">]</span> <span class="op">/</span> <span class="op">(</span><span class="va">model2</span><span class="op">$</span><span class="va">sigma2</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span> <span class="op">+</span> <span class="va">model2</span><span class="op">$</span><span class="va">sigma2</span><span class="op">[</span><span class="fl">4</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="va">H2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 0.69</code></pre>
+</div>
+</div>
+<ul>
+<li>The <strong>mean</strong> stays positive, but its <strong>standard error is larger</strong> and the <strong>degrees of freedom are smaller</strong> in Model 2. The phylogenetic term works at the species level, and with only 13 species, the mean is estimated from far fewer independent units than 50 effect sizes suggest.</li>
+<li>A substantial part of the heterogeneity is <strong>phylogenetic</strong> (<em>H</em>² = 0.69): related species respond similarly to warming.</li>
+<li>The true values used in the simulation (<code>data/sim_truth.csv</code>) were <span class="math inline">\(\sigma^2_{phylo}\)</span> = 0.015, <span class="math inline">\(\sigma^2_{species}\)</span> = 0.004, <span class="math inline">\(\sigma^2_{study}\)</span> = 0.010 and <span class="math inline">\(\sigma^2_{es}\)</span> = 0.006. With 50 effect sizes and 13 species, the estimates are in the right ballpark but individually imprecise.</li>
+</ul>
+</div>
+</div>
+</div>
+<hr></section></section></section><section id="task-3-heterogeneity-across-all-random-effects" class="level1"><h1>Task 3 – Heterogeneity across all random effects</h1>
+<p><strong>Goal:</strong> find out how much of the variation in effect sizes is real heterogeneity (rather than sampling error), and where it comes from.</p>
+<p><strong>What to do:</strong></p>
+<ol type="1">
+<li>Use <code>i2_ml(model2)</code> from <strong>orchaRd</strong>. It returns <span class="math inline">\(I^2_{total}\)</span> and one <span class="math inline">\(I^2\)</span> for each random effect, all as a % of the total variation.</li>
+<li>Which random effect accounts for the most heterogeneity? How much is left for sampling error (100 − <span class="math inline">\(I^2_{total}\)</span>)?</li>
+<li>Get the 95% <strong>prediction interval</strong> with <code>predict(model2)</code> (columns <code>pi.lb</code> and <code>pi.ub</code>). It describes where the true effect of a <em>new</em> study is expected to fall. Convert its limits to % change.</li>
+<li>
+<strong>Optional:</strong> calculate <span class="math inline">\(I^2\)</span> by hand. It is each variance component divided by (the sum of all variance components + the ‘typical’ sampling variance); see the <a href="../models/heterogeneity.html">Heterogeneity</a> page for the formula.</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>💡 Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<details open="" class="code-fold"><summary>Show / hide code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># 1. I2 with orchaRd</span></span>
+<span><span class="va">i2_model2</span> <span class="op">&lt;-</span> <span class="fu">orchaRd</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/orchaRd/man/i2_ml.html">i2_ml</a></span><span class="op">(</span><span class="va">model2</span><span class="op">)</span></span>
+<span><span class="va">i2_model2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>#&gt;    I2_Total I2_study_ID    I2_es_ID  I2_species    I2_phylo 
+#&gt;       87.63        8.57       27.79       15.88       35.38</code></pre>
+</div>
+<details open="" class="code-fold"><summary>Show / hide code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># 2. Sampling error share</span></span>
+<span><span class="fl">100</span> <span class="op">-</span> <span class="va">i2_model2</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>#&gt; I2_Total 
+#&gt;     12.4</code></pre>
+</div>
+<details open="" class="code-fold"><summary>Show / hide code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># 3. Prediction interval (lnRR) and converted to % change</span></span>
+<span><span class="va">pred2</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/predict.html">predict</a></span><span class="op">(</span><span class="va">model2</span><span class="op">)</span></span>
+<span><span class="va">pred2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>#&gt; 
+#&gt;    pred     se  ci.lb  ci.ub   pi.lb  pi.ub 
+#&gt;  0.2495 0.0776 0.0805 0.4186 -0.2389 0.7380</code></pre>
+</div>
+<details open="" class="code-fold"><summary>Show / hide code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fl">100</span> <span class="op">*</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="va">pred2</span><span class="op">$</span><span class="va">pi.lb</span><span class="op">)</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span>   <span class="co"># as.numeric() drops extra info attached to the value</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] -21.3</code></pre>
+</div>
+<details open="" class="code-fold"><summary>Show / hide code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fl">100</span> <span class="op">*</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Log.html">exp</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="va">pred2</span><span class="op">$</span><span class="va">pi.ub</span><span class="op">)</span><span class="op">)</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 109</code></pre>
+</div>
+</div>
+<p><strong>Optional: <span class="math inline">\(I^2\)</span> by hand</strong></p>
+<div class="cell">
+<details open="" class="code-fold"><summary>Show / hide code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># 'Typical' sampling variance</span></span>
+<span><span class="va">w</span> <span class="op">&lt;-</span> <span class="fl">1</span> <span class="op">/</span> <span class="va">contrast_es</span><span class="op">$</span><span class="va">vi</span>                                   <span class="co"># weight of each effect size</span></span>
+<span><span class="va">k</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">contrast_es</span><span class="op">)</span>                                    <span class="co"># number of effect sizes</span></span>
+<span><span class="va">v_typical</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">k</span> <span class="op">-</span> <span class="fl">1</span><span class="op">)</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">w</span><span class="op">)</span> <span class="op">/</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">w</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span> <span class="op">-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">w</span><span class="op">^</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Total variance = all variance components + typical sampling variance</span></span>
+<span><span class="va">total_var</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">model2</span><span class="op">$</span><span class="va">sigma2</span><span class="op">)</span> <span class="op">+</span> <span class="va">v_typical</span></span>
+<span></span>
+<span><span class="fl">100</span> <span class="op">*</span> <span class="va">model2</span><span class="op">$</span><span class="va">sigma2</span> <span class="op">/</span> <span class="va">total_var</span>        <span class="co"># I2 for study, es, species, phylo</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1]  8.57 27.79 15.88 35.38</code></pre>
+</div>
+<details open="" class="code-fold"><summary>Show / hide code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fl">100</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">model2</span><span class="op">$</span><span class="va">sigma2</span><span class="op">)</span> <span class="op">/</span> <span class="va">total_var</span>   <span class="co"># total I2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 87.6</code></pre>
+</div>
+</div>
+<div class="cell">
+<details open="" class="code-fold"><summary>Show / hide code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># One row per source of variation</span></span>
+<span><span class="va">i2_dat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
+<span>  component <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"study"</span>, <span class="st">"effect size"</span>, <span class="st">"species"</span>, <span class="st">"phylogeny"</span>, <span class="st">"sampling error"</span><span class="op">)</span>,</span>
+<span>  I2        <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">i2_model2</span><span class="op">[</span><span class="fl">2</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span>, <span class="fl">100</span> <span class="op">-</span> <span class="va">i2_model2</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
+<span><span class="op">)</span></span>
+<span><span class="va">i2_dat</span><span class="op">$</span><span class="va">component</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">i2_dat</span><span class="op">$</span><span class="va">component</span>, levels <span class="op">=</span> <span class="va">i2_dat</span><span class="op">$</span><span class="va">component</span><span class="op">)</span>  <span class="co"># keep this order</span></span>
+<span></span>
+<span><span class="co"># A single stacked bar</span></span>
+<span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">i2_dat</span>, <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">I2</span>, y <span class="op">=</span> <span class="st">"Model 2"</span>, fill <span class="op">=</span> <span class="va">component</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_bar.html">geom_col</a></span><span class="op">(</span>colour <span class="op">=</span> <span class="st">"white"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_text.html">geom_text</a></span><span class="op">(</span><span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">I2</span><span class="op">)</span>, <span class="st">"%"</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>                     position <span class="op">=</span> <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/position_stack.html">position_stack</a></span><span class="op">(</span>vjust <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span>,</span>
+<span>                     colour <span class="op">=</span> <span class="st">"white"</span>, fontface <span class="op">=</span> <span class="st">"bold"</span>, size <span class="op">=</span> <span class="fl">3.5</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_fill_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unname.html">unname</a></span><span class="op">(</span><span class="va">pal</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"dark"</span>, <span class="st">"darkred"</span>, <span class="st">"red"</span>, <span class="st">"orange"</span>, <span class="st">"grey"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span>, name <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">ggplot2</span><span class="fu">::</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>x <span class="op">=</span> <span class="st">"% of total variance"</span>, y <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-i2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-i2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="activity-2-multilevel_files/figure-html/fig-i2-1.png" class="img-fluid figure-img" width="1125">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-i2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Partitioning of total variation in lnRR among sampling error and the four random effects in Model 2.
+</figcaption></figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<hr></section><section id="task-4-write-a-results-section-for-model-2" class="level1"><h1>Task 4 – Write a results section for Model 2</h1>
+<p><strong>Goal:</strong> practise reporting a meta-analysis the way you would in a paper.</p>
+<p><strong>What to do:</strong> write 3–5 sentences that include:</p>
+<ol type="1">
+<li>
+<strong>Sample sizes</strong>: number of effect sizes (<em>k</em>), studies and species.</li>
+<li>
+<strong>Overall effect</strong>: lnRR with its 95% CI, the <em>t</em> value, df and <em>p</em> (all in <code>summary(model2)</code>), and the % change.</li>
+<li>
+<strong>Heterogeneity</strong>: <em>Q</em> and its <em>p</em>-value, <span class="math inline">\(I^2_{total}\)</span>, and how it splits among phylogeny, species, study and effect size (from Task 3).</li>
+<li>
+<strong>Prediction interval</strong> as % change, and what it means biologically.</li>
+</ol>
+<p>Then compare with the example.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>💡 Example write-up
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="writeup">
+<p><strong>Overall effect of warming.</strong> Across 50 effect sizes from 24 studies and 13 species, experimental warming increased physiological rates by 28.3% on average (phylogenetic multilevel meta-analysis: lnRR = 0.250, 95% CI 0.081 to 0.419; <em>t</em><sub>12</sub> = 3.22, <em>p</em> = 0.007). Heterogeneity was high (<em>Q</em><sub>49</sub> = 297.3, <em>p</em> &lt; 0.001; <span class="math inline">\(I^2_{total}\)</span> = 87.6%). Phylogeny accounted for 35.4% of the total variation, non-phylogenetic species differences for 15.9%, between-study differences for 8.6% and within-study differences for 27.8%. Consequently, the 95% prediction interval was wide (-21% to 109%), indicating that warming may decrease rates in some species or contexts and strongly increase them in others (Fig. 2).</p>
+</div>
+<p><strong>Checklist for a good results paragraph:</strong> sample sizes (<em>k</em>, studies, species) · estimate on the analysed scale <em>and</em> a biologically interpretable scale · 95% CI · test statistic, df and <em>p</em> · heterogeneity (<em>Q</em>, <span class="math inline">\(I^2\)</span>, partitioned) · prediction interval · reference to a figure.</p>
+</div>
+</div>
+</div>
+<hr></section><section id="task-5-orchard-plot-of-model-2" class="level1"><h1>Task 5 – Orchard plot of Model 2</h1>
+<p><strong>Goal:</strong> show the overall result and all the individual effect sizes in one figure.</p>
+<p><strong>What to do:</strong></p>
+<ol type="1">
+<li>Use <code>orchard_plot(model2, mod = "1", group = "study_ID", xlab = "lnRR")</code>. Here <code>mod = "1"</code> means “plot the overall mean” (no moderator), and <code>group</code> tells it which column to use when counting studies.</li>
+<li>Identify the parts of the plot: the <strong>circle</strong> is the mean, the <strong>thick bar</strong> its 95% CI, the <strong>thin bar</strong> the 95% prediction interval, and the <strong>dots</strong> are effect sizes (bigger = more precise). <em>k</em> is the number of effect sizes, with the number of studies in brackets.</li>
+<li>Re-draw it on the % change scale by adding <code>transfm = "percentr"</code>.</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>💡 Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="cell">
+<details open="" class="code-fold"><summary>Show / hide code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">orchaRd</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/orchaRd/man/orchard_plot.html">orchard_plot</a></span><span class="op">(</span><span class="va">model2</span>,</span>
+<span>                      mod <span class="op">=</span> <span class="st">"1"</span>,               <span class="co"># overall mean (no moderator)</span></span>
+<span>                      group <span class="op">=</span> <span class="st">"study_ID"</span>,      <span class="co"># count the number of studies</span></span>
+<span>                      xlab <span class="op">=</span> <span class="st">"Log response ratio (lnRR)"</span>,</span>
+<span>                      cb <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span>              <span class="co"># use the workshop's red colours</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-orchard-m2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-orchard-m2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="activity-2-multilevel_files/figure-html/fig-orchard-m2-1.png" class="img-fluid figure-img" width="1050">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-orchard-m2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Orchard plot of Model 2: overall mean lnRR (circle), 95% CI (thick bar), 95% prediction interval (thin bar), and individual effect sizes scaled by precision. k = effect sizes (number of studies in brackets).
+</figcaption></figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<details open="" class="code-fold"><summary>Show / hide code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">orchaRd</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/orchaRd/man/orchard_plot.html">orchard_plot</a></span><span class="op">(</span><span class="va">model2</span>,</span>
+<span>                      mod <span class="op">=</span> <span class="st">"1"</span>,</span>
+<span>                      group <span class="op">=</span> <span class="st">"study_ID"</span>,</span>
+<span>                      xlab <span class="op">=</span> <span class="st">"Change in physiological rate with warming (%)"</span>,</span>
+<span>                      transfm <span class="op">=</span> <span class="st">"percentr"</span>,    <span class="co"># back-transform lnRR to % change</span></span>
+<span>                      cb <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="fig-orchard-m2-pct" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-orchard-m2-pct-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="activity-2-multilevel_files/figure-html/fig-orchard-m2-pct-1.png" class="img-fluid figure-img" width="1050">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-orchard-m2-pct-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: The same plot on the percentage-change scale.
+</figcaption></figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+<!-- -->
+
+</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/nicholaswunz\.github\.io\/meta-analysis-workshop\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script><nav class="page-navigation"><div class="nav-page nav-page-previous">
+      <a href="../activities/activity-1-effect-sizes.html" class="pagination-link" aria-label="Activity 1: Effect sizes">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Activity 1: Effect sizes</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../activities/activity-3-meta-regression.html" class="pagination-link" aria-label="Activity 3: Meta-regression &amp; bias">
+        <span class="nav-page-text">Activity 3: Meta-regression &amp; bias</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Activity 2: multilevel and phylogenetic meta-analysis"</span></span>
+<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>::: {.session-banner .practical}</span>
+<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a>**Activity.** We now analyse the simulated **contrast** dataset (effect of experimental warming on physiological rates, lnRR) properly, accounting for the structure in the data. Try each step before opening the 💡 *Solution* boxes.</span>
+<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-11"><a href="#cb47-11" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-12"><a href="#cb47-12" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: setup</span></span>
+<span id="cb47-13"><a href="#cb47-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-14"><a href="#cb47-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Load packages</span></span>
+<span id="cb47-15"><a href="#cb47-15" aria-hidden="true" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(tidyverse,   <span class="co"># data handling and plots</span></span>
+<span id="cb47-16"><a href="#cb47-16" aria-hidden="true" tabindex="-1"></a>               metafor,     <span class="co"># meta-analysis</span></span>
+<span id="cb47-17"><a href="#cb47-17" aria-hidden="true" tabindex="-1"></a>               orchaRd,     <span class="co"># orchard plots and I2</span></span>
+<span id="cb47-18"><a href="#cb47-18" aria-hidden="true" tabindex="-1"></a>               metaAidR,    <span class="co"># make_VCV_matrix() for shared controls</span></span>
+<span id="cb47-19"><a href="#cb47-19" aria-hidden="true" tabindex="-1"></a>               ape)         <span class="co"># phylogenetic trees</span></span>
+<span id="cb47-20"><a href="#cb47-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-21"><a href="#cb47-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Workshop colours and plot style</span></span>
+<span id="cb47-22"><a href="#cb47-22" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"R"</span>, <span class="st">"theme_workshop.R"</span>))</span>
+<span id="cb47-23"><a href="#cb47-23" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-24"><a href="#cb47-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-25"><a href="#cb47-25" aria-hidden="true" tabindex="-1"></a><span class="fu"># Prepare the data</span></span>
+<span id="cb47-26"><a href="#cb47-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-27"><a href="#cb47-27" aria-hidden="true" tabindex="-1"></a>Run this chunk. It calculates lnRR exactly as in <span class="co">[</span><span class="ot">Activity 1</span><span class="co">](activity-1-effect-sizes.qmd)</span> and adds two ID columns that the random effects need:</span>
+<span id="cb47-28"><a href="#cb47-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-29"><a href="#cb47-29" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`es_ID`</span>: a unique number for every row (effect size);</span>
+<span id="cb47-30"><a href="#cb47-30" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`phylo`</span>: a copy of the <span class="in">`species`</span> column. We need two species columns because species will appear twice in Model 2: once as an ordinary random effect and once linked to the phylogeny.</span>
+<span id="cb47-31"><a href="#cb47-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-34"><a href="#cb47-34" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-35"><a href="#cb47-35" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: data</span></span>
+<span id="cb47-36"><a href="#cb47-36" aria-hidden="true" tabindex="-1"></a><span class="co"># Read in the simulated contrast data</span></span>
+<span id="cb47-37"><a href="#cb47-37" aria-hidden="true" tabindex="-1"></a>contrast_dat <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"data"</span>, <span class="st">"sim_contrast.csv"</span>))</span>
+<span id="cb47-38"><a href="#cb47-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-39"><a href="#cb47-39" aria-hidden="true" tabindex="-1"></a><span class="co"># lnRR (yi) and its sampling variance (vi), as in Activity 1</span></span>
+<span id="cb47-40"><a href="#cb47-40" aria-hidden="true" tabindex="-1"></a>contrast_es <span class="ot">&lt;-</span> metafor<span class="sc">::</span><span class="fu">escalc</span>(<span class="at">measure =</span> <span class="st">"ROM"</span>,</span>
+<span id="cb47-41"><a href="#cb47-41" aria-hidden="true" tabindex="-1"></a>                               <span class="at">m1i =</span> treatment_mean,     <span class="co"># group 1 = treatment</span></span>
+<span id="cb47-42"><a href="#cb47-42" aria-hidden="true" tabindex="-1"></a>                               <span class="at">sd1i =</span> treatment_sd,</span>
+<span id="cb47-43"><a href="#cb47-43" aria-hidden="true" tabindex="-1"></a>                               <span class="at">n1i =</span> treatment_n,</span>
+<span id="cb47-44"><a href="#cb47-44" aria-hidden="true" tabindex="-1"></a>                               <span class="at">m2i =</span> control_mean,       <span class="co"># group 2 = control</span></span>
+<span id="cb47-45"><a href="#cb47-45" aria-hidden="true" tabindex="-1"></a>                               <span class="at">sd2i =</span> control_sd,</span>
+<span id="cb47-46"><a href="#cb47-46" aria-hidden="true" tabindex="-1"></a>                               <span class="at">n2i =</span> control_n,</span>
+<span id="cb47-47"><a href="#cb47-47" aria-hidden="true" tabindex="-1"></a>                               <span class="at">data =</span> contrast_dat)</span>
+<span id="cb47-48"><a href="#cb47-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-49"><a href="#cb47-49" aria-hidden="true" tabindex="-1"></a>contrast_es<span class="sc">$</span>es_ID <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(contrast_es)       <span class="co"># one ID per effect size</span></span>
+<span id="cb47-50"><a href="#cb47-50" aria-hidden="true" tabindex="-1"></a>contrast_es<span class="sc">$</span>phylo <span class="ot">&lt;-</span> contrast_es<span class="sc">$</span>species       <span class="co"># copy of species for the phylogenetic effect</span></span>
+<span id="cb47-51"><a href="#cb47-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-52"><a href="#cb47-52" aria-hidden="true" tabindex="-1"></a><span class="co"># How many effect sizes, studies, species and control groups?</span></span>
+<span id="cb47-53"><a href="#cb47-53" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(contrast_es)</span>
+<span id="cb47-54"><a href="#cb47-54" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(<span class="fu">unique</span>(contrast_es<span class="sc">$</span>study_ID))</span>
+<span id="cb47-55"><a href="#cb47-55" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(<span class="fu">unique</span>(contrast_es<span class="sc">$</span>species))</span>
+<span id="cb47-56"><a href="#cb47-56" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(<span class="fu">unique</span>(contrast_es<span class="sc">$</span>comparison_ID))</span>
+<span id="cb47-57"><a href="#cb47-57" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-58"><a href="#cb47-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-59"><a href="#cb47-59" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb47-60"><a href="#cb47-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-61"><a href="#cb47-61" aria-hidden="true" tabindex="-1"></a><span class="fu"># Task 1 – Multilevel model (Model 1)</span></span>
+<span id="cb47-62"><a href="#cb47-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-63"><a href="#cb47-63" aria-hidden="true" tabindex="-1"></a>**Goal:** estimate the overall effect of warming while accounting for several effect sizes coming from the same study, using random effects for <span class="in">`study_ID`</span> and <span class="in">`es_ID`</span>.</span>
+<span id="cb47-64"><a href="#cb47-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-65"><a href="#cb47-65" aria-hidden="true" tabindex="-1"></a>**What to do:**</span>
+<span id="cb47-66"><a href="#cb47-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-67"><a href="#cb47-67" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Use <span class="in">`rma.mv()`</span> (not <span class="in">`rma()`</span>). Give it the effect sizes (<span class="in">`yi = yi`</span>), the sampling variances (<span class="in">`V = vi`</span>) and the data.</span>
+<span id="cb47-68"><a href="#cb47-68" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Add two random effects with <span class="in">`random = list(~ 1 | study_ID, ~ 1 | es_ID)`</span>. The first captures differences **between** studies, the second differences **within** studies.</span>
+<span id="cb47-69"><a href="#cb47-69" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Also add <span class="in">`test = "t"`</span> and <span class="in">`dfs = "contain"`</span>, which give more honest confidence intervals when there are few studies.</span>
+<span id="cb47-70"><a href="#cb47-70" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Save the model as <span class="in">`model1`</span> and print it with <span class="in">`summary(model1)`</span>. Find the overall <span class="in">`estimate`</span> and its 95% CI (<span class="in">`ci.lb`</span>, <span class="in">`ci.ub`</span>).</span>
+<span id="cb47-71"><a href="#cb47-71" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Convert the estimate to a % change: $100 \times (e^{\text{lnRR}} - 1)$. Tip: <span class="in">`predict(model1, transf = function(x) 100 * (exp(x) - 1))`</span> converts the estimate and CI in one go.</span>
+<span id="cb47-72"><a href="#cb47-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-73"><a href="#cb47-73" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb47-74"><a href="#cb47-74" aria-hidden="true" tabindex="-1"></a><span class="fu">## 💡 Solution</span></span>
+<span id="cb47-77"><a href="#cb47-77" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-78"><a href="#cb47-78" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: model1</span></span>
+<span id="cb47-79"><a href="#cb47-79" aria-hidden="true" tabindex="-1"></a>model1 <span class="ot">&lt;-</span> metafor<span class="sc">::</span><span class="fu">rma.mv</span>(<span class="at">yi =</span> yi,</span>
+<span id="cb47-80"><a href="#cb47-80" aria-hidden="true" tabindex="-1"></a>                          <span class="at">V =</span> vi,</span>
+<span id="cb47-81"><a href="#cb47-81" aria-hidden="true" tabindex="-1"></a>                          <span class="at">random =</span> <span class="fu">list</span>(<span class="sc">~</span> <span class="dv">1</span> <span class="sc">|</span> study_ID,   <span class="co"># between-study differences</span></span>
+<span id="cb47-82"><a href="#cb47-82" aria-hidden="true" tabindex="-1"></a>                                        <span class="sc">~</span> <span class="dv">1</span> <span class="sc">|</span> es_ID),     <span class="co"># within-study differences</span></span>
+<span id="cb47-83"><a href="#cb47-83" aria-hidden="true" tabindex="-1"></a>                          <span class="at">test =</span> <span class="st">"t"</span>,</span>
+<span id="cb47-84"><a href="#cb47-84" aria-hidden="true" tabindex="-1"></a>                          <span class="at">dfs =</span> <span class="st">"contain"</span>,</span>
+<span id="cb47-85"><a href="#cb47-85" aria-hidden="true" tabindex="-1"></a>                          <span class="at">data =</span> contrast_es)</span>
+<span id="cb47-86"><a href="#cb47-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-87"><a href="#cb47-87" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model1)</span>
+<span id="cb47-88"><a href="#cb47-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-89"><a href="#cb47-89" aria-hidden="true" tabindex="-1"></a><span class="co"># Estimate and 95% CI as % change</span></span>
+<span id="cb47-90"><a href="#cb47-90" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(model1, <span class="at">transf =</span> <span class="cf">function</span>(x) <span class="dv">100</span> <span class="sc">*</span> (<span class="fu">exp</span>(x) <span class="sc">-</span> <span class="dv">1</span>))</span>
+<span id="cb47-91"><a href="#cb47-91" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-92"><a href="#cb47-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-93"><a href="#cb47-93" aria-hidden="true" tabindex="-1"></a>The overall lnRR is <span class="in">`r sprintf("%.3f", model1$b[1])`</span> (95% CI <span class="in">`r sprintf("%.3f", model1$ci.lb)`</span> to <span class="in">`r sprintf("%.3f", model1$ci.ub)`</span>): on average, warming increased physiological rates by about <span class="in">`r round(100 * (exp(model1$b[1]) - 1))`</span>%.</span>
+<span id="cb47-94"><a href="#cb47-94" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb47-95"><a href="#cb47-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-96"><a href="#cb47-96" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb47-97"><a href="#cb47-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-98"><a href="#cb47-98" aria-hidden="true" tabindex="-1"></a><span class="fu"># Task 2 – Shared controls and phylogeny (Model 2)</span></span>
+<span id="cb47-99"><a href="#cb47-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-100"><a href="#cb47-100" aria-hidden="true" tabindex="-1"></a>**Goal:** improve Model 1 by accounting for (a) effect sizes that share a control group and (b) the evolutionary relatedness of species.</span>
+<span id="cb47-101"><a href="#cb47-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-102"><a href="#cb47-102" aria-hidden="true" tabindex="-1"></a><span class="fu">## Step 1 – The sampling variance–covariance matrix (V)</span></span>
+<span id="cb47-103"><a href="#cb47-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-104"><a href="#cb47-104" aria-hidden="true" tabindex="-1"></a>**Why:** rows with the same `comparison_ID` were compared with the **same control group**. If that control mean is too low by chance, all those effect sizes are too high together, so their sampling errors are correlated. Model 1 ignored this.</span>
+<span id="cb47-105"><a href="#cb47-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-106"><a href="#cb47-106" aria-hidden="true" tabindex="-1"></a>**What to do:** build a sampling (co)variance matrix **V** with one row and one column per effect size (50 × 50), exactly as in the shared-controls example on the <span class="co">[</span><span class="ot">Non-independence</span><span class="co">](../models/non-independence.qmd)</span> page:</span>
+<span id="cb47-107"><a href="#cb47-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-108"><a href="#cb47-108" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Diagonal** (row *i*, column *i*): the sampling variance of effect size *i* (<span class="in">`vi`</span>).</span>
+<span id="cb47-109"><a href="#cb47-109" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Off-diagonal** (row *i*, column *j*): if *i* and *j* share a control group, the covariance between their sampling errors, which for lnRR is the control group's part of the sampling variance, $SD_{2}^2 / (M^2_{2}N_{2})$ (group 2 = control); otherwise 0.</span>
+<span id="cb47-110"><a href="#cb47-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-111"><a href="#cb47-111" aria-hidden="true" tabindex="-1"></a>The <span class="in">`make_VCV_matrix()`</span> function from the <span class="in">`metaAidR`</span> package does all of this for you. Give it:</span>
+<span id="cb47-112"><a href="#cb47-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-113"><a href="#cb47-113" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`data = contrast_es`</span>;</span>
+<span id="cb47-114"><a href="#cb47-114" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`V = "vi"`</span>: the column with the sampling variances;</span>
+<span id="cb47-115"><a href="#cb47-115" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`cluster = "comparison_ID"`</span>: rows with the same value share a control group;</span>
+<span id="cb47-116"><a href="#cb47-116" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`m = "control_mean"`</span>, <span class="in">`sd = "control_sd"`</span>, <span class="in">`n = "control_n"`</span>: the mean, SD and sample size of the shared control group;</span>
+<span id="cb47-117"><a href="#cb47-117" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`type = "vcv"`</span> (return a (co)variance matrix) and <span class="in">`vcal = "ROM"`</span> (use the covariance formula for lnRR);</span>
+<span id="cb47-118"><a href="#cb47-118" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`obs = "es_ID"`</span>: the effect size ID.</span>
+<span id="cb47-119"><a href="#cb47-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-120"><a href="#cb47-120" aria-hidden="true" tabindex="-1"></a>Save the result as <span class="in">`V`</span>, and look at its top-left corner with <span class="in">`round(V[1:6, 1:6], 4)`</span>.</span>
+<span id="cb47-121"><a href="#cb47-121" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-122"><a href="#cb47-122" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb47-123"><a href="#cb47-123" aria-hidden="true" tabindex="-1"></a><span class="fu">## 💡 Solution</span></span>
+<span id="cb47-126"><a href="#cb47-126" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-127"><a href="#cb47-127" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: V</span></span>
+<span id="cb47-128"><a href="#cb47-128" aria-hidden="true" tabindex="-1"></a><span class="co"># Build the V matrix: sampling variances on the diagonal, and</span></span>
+<span id="cb47-129"><a href="#cb47-129" aria-hidden="true" tabindex="-1"></a><span class="co"># covariances between effect sizes that share a control in the off-diagonals</span></span>
+<span id="cb47-130"><a href="#cb47-130" aria-hidden="true" tabindex="-1"></a>V <span class="ot">&lt;-</span> metaAidR<span class="sc">::</span><span class="fu">make_VCV_matrix</span>(<span class="at">data =</span> contrast_es,</span>
+<span id="cb47-131"><a href="#cb47-131" aria-hidden="true" tabindex="-1"></a>                               <span class="at">V =</span> <span class="st">"vi"</span>,                    <span class="co"># column with the sampling variances</span></span>
+<span id="cb47-132"><a href="#cb47-132" aria-hidden="true" tabindex="-1"></a>                               <span class="at">cluster =</span> <span class="st">"comparison_ID"</span>,   <span class="co"># rows with the same value share a control</span></span>
+<span id="cb47-133"><a href="#cb47-133" aria-hidden="true" tabindex="-1"></a>                               <span class="at">m =</span> <span class="st">"control_mean"</span>,          <span class="co"># control group mean ...</span></span>
+<span id="cb47-134"><a href="#cb47-134" aria-hidden="true" tabindex="-1"></a>                               <span class="at">sd =</span> <span class="st">"control_sd"</span>,           <span class="co"># ... standard deviation ...</span></span>
+<span id="cb47-135"><a href="#cb47-135" aria-hidden="true" tabindex="-1"></a>                               <span class="at">n =</span> <span class="st">"control_n"</span>,             <span class="co"># ... and sample size</span></span>
+<span id="cb47-136"><a href="#cb47-136" aria-hidden="true" tabindex="-1"></a>                               <span class="at">type =</span> <span class="st">"vcv"</span>,                <span class="co"># return a (co)variance matrix</span></span>
+<span id="cb47-137"><a href="#cb47-137" aria-hidden="true" tabindex="-1"></a>                               <span class="at">vcal =</span> <span class="st">"ROM"</span>,                <span class="co"># covariance formula for lnRR</span></span>
+<span id="cb47-138"><a href="#cb47-138" aria-hidden="true" tabindex="-1"></a>                               <span class="at">obs =</span> <span class="st">"es_ID"</span>)               <span class="co"># effect size ID</span></span>
+<span id="cb47-139"><a href="#cb47-139" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-140"><a href="#cb47-140" aria-hidden="true" tabindex="-1"></a><span class="co"># Check: how many pairs of effect sizes share a control? (each pair appears twice in V)</span></span>
+<span id="cb47-141"><a href="#cb47-141" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(V[<span class="fu">upper.tri</span>(V)] <span class="sc">!=</span> <span class="dv">0</span>)</span>
+<span id="cb47-142"><a href="#cb47-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-143"><a href="#cb47-143" aria-hidden="true" tabindex="-1"></a><span class="co"># Look at the top-left corner of V</span></span>
+<span id="cb47-144"><a href="#cb47-144" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(V[<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>], <span class="dv">4</span>)</span>
+<span id="cb47-145"><a href="#cb47-145" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-146"><a href="#cb47-146" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb47-147"><a href="#cb47-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-148"><a href="#cb47-148" aria-hidden="true" tabindex="-1"></a><span class="fu">## Step 2 – The phylogenetic correlation matrix (A)</span></span>
+<span id="cb47-149"><a href="#cb47-149" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-150"><a href="#cb47-150" aria-hidden="true" tabindex="-1"></a>**Why:** closely related species are expected to respond more similarly than distantly related ones. Matrix **A** tells the model how related each pair of species is (1 = same species, 0 = no shared history).</span>
+<span id="cb47-151"><a href="#cb47-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-152"><a href="#cb47-152" aria-hidden="true" tabindex="-1"></a>**What to do:**</span>
+<span id="cb47-153"><a href="#cb47-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-154"><a href="#cb47-154" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Read the tree with <span class="in">`read.tree(here::here("data", "sim_tree.tre"))`</span> and save it as <span class="in">`tree`</span>.</span>
+<span id="cb47-155"><a href="#cb47-155" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Check that every species in the data is in the tree: <span class="in">`setdiff(contrast_es$species, tree$tip.label)`</span> should return <span class="in">`character(0)`</span> (nothing missing).</span>
+<span id="cb47-156"><a href="#cb47-156" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>The tree has 15 species, but the data may have fewer. Keep only the species in the data with <span class="in">`keep.tip(tree, unique(contrast_es$species))`</span>.</span>
+<span id="cb47-157"><a href="#cb47-157" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Calculate **A** with <span class="in">`vcv(tree, corr = TRUE)`</span>.</span>
+<span id="cb47-158"><a href="#cb47-158" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>Plot the tree with <span class="in">`plot(tree)`</span>.</span>
+<span id="cb47-159"><a href="#cb47-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-160"><a href="#cb47-160" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb47-161"><a href="#cb47-161" aria-hidden="true" tabindex="-1"></a><span class="fu">## 💡 Solution</span></span>
+<span id="cb47-164"><a href="#cb47-164" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-165"><a href="#cb47-165" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-tree</span></span>
+<span id="cb47-166"><a href="#cb47-166" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "The simulated vertebrate tree pruned to the species present in the contrast dataset. Branch lengths are approximate divergence times (Mya)."</span></span>
+<span id="cb47-167"><a href="#cb47-167" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 4.5</span></span>
+<span id="cb47-168"><a href="#cb47-168" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Read the tree</span></span>
+<span id="cb47-169"><a href="#cb47-169" aria-hidden="true" tabindex="-1"></a>tree <span class="ot">&lt;-</span> ape<span class="sc">::</span><span class="fu">read.tree</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"data"</span>, <span class="st">"sim_tree.tre"</span>))</span>
+<span id="cb47-170"><a href="#cb47-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-171"><a href="#cb47-171" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Species in the data but not in the tree (must be empty!)</span></span>
+<span id="cb47-172"><a href="#cb47-172" aria-hidden="true" tabindex="-1"></a><span class="fu">setdiff</span>(contrast_es<span class="sc">$</span>species, tree<span class="sc">$</span>tip.label)</span>
+<span id="cb47-173"><a href="#cb47-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-174"><a href="#cb47-174" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Keep only the species that are in the data</span></span>
+<span id="cb47-175"><a href="#cb47-175" aria-hidden="true" tabindex="-1"></a>tree <span class="ot">&lt;-</span> ape<span class="sc">::</span><span class="fu">keep.tip</span>(tree, <span class="fu">unique</span>(contrast_es<span class="sc">$</span>species))</span>
+<span id="cb47-176"><a href="#cb47-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-177"><a href="#cb47-177" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Phylogenetic correlation matrix</span></span>
+<span id="cb47-178"><a href="#cb47-178" aria-hidden="true" tabindex="-1"></a>A <span class="ot">&lt;-</span> ape<span class="sc">::</span><span class="fu">vcv</span>(tree, <span class="at">corr =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb47-179"><a href="#cb47-179" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(A[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>], <span class="dv">2</span>)</span>
+<span id="cb47-180"><a href="#cb47-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-181"><a href="#cb47-181" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. Plot the tree</span></span>
+<span id="cb47-182"><a href="#cb47-182" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(tree, <span class="at">cex =</span> <span class="fl">0.85</span>, <span class="at">label.offset =</span> <span class="dv">4</span>)</span>
+<span id="cb47-183"><a href="#cb47-183" aria-hidden="true" tabindex="-1"></a>ape<span class="sc">::</span><span class="fu">add.scale.bar</span>(<span class="at">cex =</span> <span class="fl">0.7</span>)</span>
+<span id="cb47-184"><a href="#cb47-184" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-185"><a href="#cb47-185" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb47-186"><a href="#cb47-186" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-187"><a href="#cb47-187" aria-hidden="true" tabindex="-1"></a><span class="fu">## Step 3 – Fit Model 2</span></span>
+<span id="cb47-188"><a href="#cb47-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-189"><a href="#cb47-189" aria-hidden="true" tabindex="-1"></a>**What to do:** copy your Model 1 code and change three things:</span>
+<span id="cb47-190"><a href="#cb47-190" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-191"><a href="#cb47-191" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Replace <span class="in">`V = vi`</span> with <span class="in">`V = V`</span> (the matrix from Step 1).</span>
+<span id="cb47-192"><a href="#cb47-192" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Add two species random effects to the list: <span class="in">`~ 1 | species`</span> (non-phylogenetic species differences) and <span class="in">`~ 1 | phylo`</span> (phylogenetic differences).</span>
+<span id="cb47-193"><a href="#cb47-193" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Tell <span class="in">`rma.mv()`</span> that <span class="in">`phylo`</span> should use matrix **A**: <span class="in">`R = list(phylo = A)`</span>.</span>
+<span id="cb47-194"><a href="#cb47-194" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-195"><a href="#cb47-195" aria-hidden="true" tabindex="-1"></a>Save it as <span class="in">`model2`</span> and print it. In the *Variance Components* table, the <span class="in">`R`</span> column should say <span class="in">`yes`</span> for <span class="in">`phylo`</span>.</span>
+<span id="cb47-196"><a href="#cb47-196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-197"><a href="#cb47-197" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb47-198"><a href="#cb47-198" aria-hidden="true" tabindex="-1"></a><span class="fu">## 💡 Solution</span></span>
+<span id="cb47-201"><a href="#cb47-201" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-202"><a href="#cb47-202" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: model2</span></span>
+<span id="cb47-203"><a href="#cb47-203" aria-hidden="true" tabindex="-1"></a>model2 <span class="ot">&lt;-</span> metafor<span class="sc">::</span><span class="fu">rma.mv</span>(<span class="at">yi =</span> yi,</span>
+<span id="cb47-204"><a href="#cb47-204" aria-hidden="true" tabindex="-1"></a>                          <span class="at">V =</span> V,                             <span class="co"># full V matrix instead of vi</span></span>
+<span id="cb47-205"><a href="#cb47-205" aria-hidden="true" tabindex="-1"></a>                          <span class="at">random =</span> <span class="fu">list</span>(<span class="sc">~</span> <span class="dv">1</span> <span class="sc">|</span> study_ID,</span>
+<span id="cb47-206"><a href="#cb47-206" aria-hidden="true" tabindex="-1"></a>                                        <span class="sc">~</span> <span class="dv">1</span> <span class="sc">|</span> es_ID,</span>
+<span id="cb47-207"><a href="#cb47-207" aria-hidden="true" tabindex="-1"></a>                                        <span class="sc">~</span> <span class="dv">1</span> <span class="sc">|</span> species,       <span class="co"># non-phylogenetic species effect</span></span>
+<span id="cb47-208"><a href="#cb47-208" aria-hidden="true" tabindex="-1"></a>                                        <span class="sc">~</span> <span class="dv">1</span> <span class="sc">|</span> phylo),        <span class="co"># phylogenetic effect</span></span>
+<span id="cb47-209"><a href="#cb47-209" aria-hidden="true" tabindex="-1"></a>                          <span class="at">R =</span> <span class="fu">list</span>(<span class="at">phylo =</span> A),               <span class="co"># link 'phylo' to the tree</span></span>
+<span id="cb47-210"><a href="#cb47-210" aria-hidden="true" tabindex="-1"></a>                          <span class="at">test =</span> <span class="st">"t"</span>,</span>
+<span id="cb47-211"><a href="#cb47-211" aria-hidden="true" tabindex="-1"></a>                          <span class="at">dfs =</span> <span class="st">"contain"</span>,</span>
+<span id="cb47-212"><a href="#cb47-212" aria-hidden="true" tabindex="-1"></a>                          <span class="at">data =</span> contrast_es)</span>
+<span id="cb47-213"><a href="#cb47-213" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-214"><a href="#cb47-214" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model2)</span>
+<span id="cb47-215"><a href="#cb47-215" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-216"><a href="#cb47-216" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb47-217"><a href="#cb47-217" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-218"><a href="#cb47-218" aria-hidden="true" tabindex="-1"></a><span class="fu">### How do Model 1 and Model 2 differ?</span></span>
+<span id="cb47-219"><a href="#cb47-219" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-220"><a href="#cb47-220" aria-hidden="true" tabindex="-1"></a>Compare the two printouts. Look at: (1) the <span class="in">`estimate`</span>; (2) its <span class="in">`se`</span> and 95% CI; (3) the <span class="in">`df`</span> used for the *t*-test; (4) how much variance goes to <span class="in">`phylo`</span> compared with <span class="in">`species`</span>.</span>
+<span id="cb47-221"><a href="#cb47-221" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-222"><a href="#cb47-222" aria-hidden="true" tabindex="-1"></a>*Hint:* the phylogenetic heritability is $H^2 = \sigma^2_{phylo} / (\sigma^2_{phylo} + \sigma^2_{species})$. You can get the variances with <span class="in">`model2$sigma2`</span>; they are in the same order as your random-effects list.</span>
+<span id="cb47-223"><a href="#cb47-223" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-224"><a href="#cb47-224" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb47-225"><a href="#cb47-225" aria-hidden="true" tabindex="-1"></a><span class="fu">## 💡 Answer</span></span>
+<span id="cb47-228"><a href="#cb47-228" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-229"><a href="#cb47-229" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: compare-12</span></span>
+<span id="cb47-230"><a href="#cb47-230" aria-hidden="true" tabindex="-1"></a><span class="co"># Put the key numbers side by side</span></span>
+<span id="cb47-231"><a href="#cb47-231" aria-hidden="true" tabindex="-1"></a><span class="fu">data.frame</span>(<span class="at">model    =</span> <span class="fu">c</span>(<span class="st">"Model 1"</span>,    <span class="st">"Model 2"</span>),</span>
+<span id="cb47-232"><a href="#cb47-232" aria-hidden="true" tabindex="-1"></a>           <span class="at">estimate =</span> <span class="fu">c</span>(model1<span class="sc">$</span>b,     model2<span class="sc">$</span>b),</span>
+<span id="cb47-233"><a href="#cb47-233" aria-hidden="true" tabindex="-1"></a>           <span class="at">se       =</span> <span class="fu">c</span>(model1<span class="sc">$</span>se,    model2<span class="sc">$</span>se),</span>
+<span id="cb47-234"><a href="#cb47-234" aria-hidden="true" tabindex="-1"></a>           <span class="at">ci_lb    =</span> <span class="fu">c</span>(model1<span class="sc">$</span>ci.lb, model2<span class="sc">$</span>ci.lb),</span>
+<span id="cb47-235"><a href="#cb47-235" aria-hidden="true" tabindex="-1"></a>           <span class="at">ci_ub    =</span> <span class="fu">c</span>(model1<span class="sc">$</span>ci.ub, model2<span class="sc">$</span>ci.ub),</span>
+<span id="cb47-236"><a href="#cb47-236" aria-hidden="true" tabindex="-1"></a>           <span class="at">df       =</span> <span class="fu">c</span>(model1<span class="sc">$</span>ddf,   model2<span class="sc">$</span>ddf))</span>
+<span id="cb47-237"><a href="#cb47-237" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-238"><a href="#cb47-238" aria-hidden="true" tabindex="-1"></a><span class="co"># Variance components of Model 2: study, es, species, phylo</span></span>
+<span id="cb47-239"><a href="#cb47-239" aria-hidden="true" tabindex="-1"></a>model2<span class="sc">$</span>sigma2</span>
+<span id="cb47-240"><a href="#cb47-240" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-241"><a href="#cb47-241" aria-hidden="true" tabindex="-1"></a><span class="co"># Phylogenetic heritability: phylo / (species + phylo)</span></span>
+<span id="cb47-242"><a href="#cb47-242" aria-hidden="true" tabindex="-1"></a>H2 <span class="ot">&lt;-</span> model2<span class="sc">$</span>sigma2[<span class="dv">4</span>] <span class="sc">/</span> (model2<span class="sc">$</span>sigma2[<span class="dv">3</span>] <span class="sc">+</span> model2<span class="sc">$</span>sigma2[<span class="dv">4</span>])</span>
+<span id="cb47-243"><a href="#cb47-243" aria-hidden="true" tabindex="-1"></a>H2</span>
+<span id="cb47-244"><a href="#cb47-244" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-245"><a href="#cb47-245" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The **mean** stays positive, but its **standard error is larger** and the **degrees of freedom are smaller** in Model 2. The phylogenetic term works at the species level, and with only <span class="in">`r length(unique(contrast_es$species))`</span> species, the mean is estimated from far fewer independent units than 50 effect sizes suggest.</span>
+<span id="cb47-246"><a href="#cb47-246" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>A substantial part of the heterogeneity is **phylogenetic** (*H*² = <span class="in">`r sprintf("%.2f", H2)`</span>): related species respond similarly to warming.</span>
+<span id="cb47-247"><a href="#cb47-247" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The true values used in the simulation (<span class="in">`data/sim_truth.csv`</span>) were $\sigma^2_{phylo}$ = 0.015, $\sigma^2_{species}$ = 0.004, $\sigma^2_{study}$ = 0.010 and $\sigma^2_{es}$ = 0.006. With 50 effect sizes and <span class="in">`r length(unique(contrast_es$species))`</span> species, the estimates are in the right ballpark but individually imprecise.</span>
+<span id="cb47-248"><a href="#cb47-248" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb47-249"><a href="#cb47-249" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-250"><a href="#cb47-250" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb47-251"><a href="#cb47-251" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-252"><a href="#cb47-252" aria-hidden="true" tabindex="-1"></a><span class="fu"># Task 3 – Heterogeneity across all random effects</span></span>
+<span id="cb47-253"><a href="#cb47-253" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-254"><a href="#cb47-254" aria-hidden="true" tabindex="-1"></a>**Goal:** find out how much of the variation in effect sizes is real heterogeneity (rather than sampling error), and where it comes from.</span>
+<span id="cb47-255"><a href="#cb47-255" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-256"><a href="#cb47-256" aria-hidden="true" tabindex="-1"></a>**What to do:**</span>
+<span id="cb47-257"><a href="#cb47-257" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-258"><a href="#cb47-258" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Use <span class="in">`i2_ml(model2)`</span> from **orchaRd**. It returns $I^2_{total}$ and one $I^2$ for each random effect, all as a % of the total variation.</span>
+<span id="cb47-259"><a href="#cb47-259" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Which random effect accounts for the most heterogeneity? How much is left for sampling error (100 − $I^2_{total}$)?</span>
+<span id="cb47-260"><a href="#cb47-260" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Get the 95% **prediction interval** with <span class="in">`predict(model2)`</span> (columns <span class="in">`pi.lb`</span> and <span class="in">`pi.ub`</span>). It describes where the true effect of a *new* study is expected to fall. Convert its limits to % change.</span>
+<span id="cb47-261"><a href="#cb47-261" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Optional:** calculate $I^2$ by hand. It is each variance component divided by (the sum of all variance components + the 'typical' sampling variance); see the <span class="co">[</span><span class="ot">Heterogeneity</span><span class="co">](../models/heterogeneity.qmd)</span> page for the formula.</span>
+<span id="cb47-262"><a href="#cb47-262" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-263"><a href="#cb47-263" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb47-264"><a href="#cb47-264" aria-hidden="true" tabindex="-1"></a><span class="fu">## 💡 Solution</span></span>
+<span id="cb47-267"><a href="#cb47-267" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-268"><a href="#cb47-268" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: i2</span></span>
+<span id="cb47-269"><a href="#cb47-269" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. I2 with orchaRd</span></span>
+<span id="cb47-270"><a href="#cb47-270" aria-hidden="true" tabindex="-1"></a>i2_model2 <span class="ot">&lt;-</span> orchaRd<span class="sc">::</span><span class="fu">i2_ml</span>(model2)</span>
+<span id="cb47-271"><a href="#cb47-271" aria-hidden="true" tabindex="-1"></a>i2_model2</span>
+<span id="cb47-272"><a href="#cb47-272" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-273"><a href="#cb47-273" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Sampling error share</span></span>
+<span id="cb47-274"><a href="#cb47-274" aria-hidden="true" tabindex="-1"></a><span class="dv">100</span> <span class="sc">-</span> i2_model2[<span class="dv">1</span>]</span>
+<span id="cb47-275"><a href="#cb47-275" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-276"><a href="#cb47-276" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Prediction interval (lnRR) and converted to % change</span></span>
+<span id="cb47-277"><a href="#cb47-277" aria-hidden="true" tabindex="-1"></a>pred2 <span class="ot">&lt;-</span> <span class="fu">predict</span>(model2)</span>
+<span id="cb47-278"><a href="#cb47-278" aria-hidden="true" tabindex="-1"></a>pred2</span>
+<span id="cb47-279"><a href="#cb47-279" aria-hidden="true" tabindex="-1"></a><span class="dv">100</span> <span class="sc">*</span> (<span class="fu">exp</span>(<span class="fu">as.numeric</span>(pred2<span class="sc">$</span>pi.lb)) <span class="sc">-</span> <span class="dv">1</span>)   <span class="co"># as.numeric() drops extra info attached to the value</span></span>
+<span id="cb47-280"><a href="#cb47-280" aria-hidden="true" tabindex="-1"></a><span class="dv">100</span> <span class="sc">*</span> (<span class="fu">exp</span>(<span class="fu">as.numeric</span>(pred2<span class="sc">$</span>pi.ub)) <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb47-281"><a href="#cb47-281" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-282"><a href="#cb47-282" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-283"><a href="#cb47-283" aria-hidden="true" tabindex="-1"></a>**Optional: $I^2$ by hand**</span>
+<span id="cb47-284"><a href="#cb47-284" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-287"><a href="#cb47-287" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-288"><a href="#cb47-288" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: i2-hand</span></span>
+<span id="cb47-289"><a href="#cb47-289" aria-hidden="true" tabindex="-1"></a><span class="co"># 'Typical' sampling variance</span></span>
+<span id="cb47-290"><a href="#cb47-290" aria-hidden="true" tabindex="-1"></a>w <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> contrast_es<span class="sc">$</span>vi                                   <span class="co"># weight of each effect size</span></span>
+<span id="cb47-291"><a href="#cb47-291" aria-hidden="true" tabindex="-1"></a>k <span class="ot">&lt;-</span> <span class="fu">nrow</span>(contrast_es)                                    <span class="co"># number of effect sizes</span></span>
+<span id="cb47-292"><a href="#cb47-292" aria-hidden="true" tabindex="-1"></a>v_typical <span class="ot">&lt;-</span> (k <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="fu">sum</span>(w) <span class="sc">/</span> (<span class="fu">sum</span>(w)<span class="sc">^</span><span class="dv">2</span> <span class="sc">-</span> <span class="fu">sum</span>(w<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb47-293"><a href="#cb47-293" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-294"><a href="#cb47-294" aria-hidden="true" tabindex="-1"></a><span class="co"># Total variance = all variance components + typical sampling variance</span></span>
+<span id="cb47-295"><a href="#cb47-295" aria-hidden="true" tabindex="-1"></a>total_var <span class="ot">&lt;-</span> <span class="fu">sum</span>(model2<span class="sc">$</span>sigma2) <span class="sc">+</span> v_typical</span>
+<span id="cb47-296"><a href="#cb47-296" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-297"><a href="#cb47-297" aria-hidden="true" tabindex="-1"></a><span class="dv">100</span> <span class="sc">*</span> model2<span class="sc">$</span>sigma2 <span class="sc">/</span> total_var        <span class="co"># I2 for study, es, species, phylo</span></span>
+<span id="cb47-298"><a href="#cb47-298" aria-hidden="true" tabindex="-1"></a><span class="dv">100</span> <span class="sc">*</span> <span class="fu">sum</span>(model2<span class="sc">$</span>sigma2) <span class="sc">/</span> total_var   <span class="co"># total I2</span></span>
+<span id="cb47-299"><a href="#cb47-299" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-300"><a href="#cb47-300" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-303"><a href="#cb47-303" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-304"><a href="#cb47-304" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-i2</span></span>
+<span id="cb47-305"><a href="#cb47-305" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Partitioning of total variation in lnRR among sampling error and the four random effects in Model 2."</span></span>
+<span id="cb47-306"><a href="#cb47-306" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 2.4</span></span>
+<span id="cb47-307"><a href="#cb47-307" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-width: 7.5</span></span>
+<span id="cb47-308"><a href="#cb47-308" aria-hidden="true" tabindex="-1"></a><span class="co"># One row per source of variation</span></span>
+<span id="cb47-309"><a href="#cb47-309" aria-hidden="true" tabindex="-1"></a>i2_dat <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb47-310"><a href="#cb47-310" aria-hidden="true" tabindex="-1"></a>  <span class="at">component =</span> <span class="fu">c</span>(<span class="st">"study"</span>, <span class="st">"effect size"</span>, <span class="st">"species"</span>, <span class="st">"phylogeny"</span>, <span class="st">"sampling error"</span>),</span>
+<span id="cb47-311"><a href="#cb47-311" aria-hidden="true" tabindex="-1"></a>  <span class="at">I2        =</span> <span class="fu">c</span>(i2_model2[<span class="dv">2</span><span class="sc">:</span><span class="dv">5</span>], <span class="dv">100</span> <span class="sc">-</span> i2_model2[<span class="dv">1</span>])</span>
+<span id="cb47-312"><a href="#cb47-312" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb47-313"><a href="#cb47-313" aria-hidden="true" tabindex="-1"></a>i2_dat<span class="sc">$</span>component <span class="ot">&lt;-</span> <span class="fu">factor</span>(i2_dat<span class="sc">$</span>component, <span class="at">levels =</span> i2_dat<span class="sc">$</span>component)  <span class="co"># keep this order</span></span>
+<span id="cb47-314"><a href="#cb47-314" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-315"><a href="#cb47-315" aria-hidden="true" tabindex="-1"></a><span class="co"># A single stacked bar</span></span>
+<span id="cb47-316"><a href="#cb47-316" aria-hidden="true" tabindex="-1"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(i2_dat, ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> I2, <span class="at">y =</span> <span class="st">"Model 2"</span>, <span class="at">fill =</span> component)) <span class="sc">+</span></span>
+<span id="cb47-317"><a href="#cb47-317" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_col</span>(<span class="at">colour =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb47-318"><a href="#cb47-318" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_text</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">paste0</span>(<span class="fu">round</span>(I2), <span class="st">"%"</span>)),</span>
+<span id="cb47-319"><a href="#cb47-319" aria-hidden="true" tabindex="-1"></a>                     <span class="at">position =</span> ggplot2<span class="sc">::</span><span class="fu">position_stack</span>(<span class="at">vjust =</span> <span class="fl">0.5</span>),</span>
+<span id="cb47-320"><a href="#cb47-320" aria-hidden="true" tabindex="-1"></a>                     <span class="at">colour =</span> <span class="st">"white"</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="fl">3.5</span>) <span class="sc">+</span></span>
+<span id="cb47-321"><a href="#cb47-321" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">unname</span>(pal[<span class="fu">c</span>(<span class="st">"dark"</span>, <span class="st">"darkred"</span>, <span class="st">"red"</span>, <span class="st">"orange"</span>, <span class="st">"grey"</span>)]), <span class="at">name =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb47-322"><a href="#cb47-322" aria-hidden="true" tabindex="-1"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"% of total variance"</span>, <span class="at">y =</span> <span class="cn">NULL</span>)</span>
+<span id="cb47-323"><a href="#cb47-323" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-324"><a href="#cb47-324" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb47-325"><a href="#cb47-325" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-326"><a href="#cb47-326" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb47-327"><a href="#cb47-327" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-328"><a href="#cb47-328" aria-hidden="true" tabindex="-1"></a><span class="fu"># Task 4 – Write a results section for Model 2</span></span>
+<span id="cb47-329"><a href="#cb47-329" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-330"><a href="#cb47-330" aria-hidden="true" tabindex="-1"></a>**Goal:** practise reporting a meta-analysis the way you would in a paper.</span>
+<span id="cb47-331"><a href="#cb47-331" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-332"><a href="#cb47-332" aria-hidden="true" tabindex="-1"></a>**What to do:** write 3–5 sentences that include:</span>
+<span id="cb47-333"><a href="#cb47-333" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-334"><a href="#cb47-334" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Sample sizes**: number of effect sizes (*k*), studies and species.</span>
+<span id="cb47-335"><a href="#cb47-335" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Overall effect**: lnRR with its 95% CI, the *t* value, df and *p* (all in <span class="in">`summary(model2)`</span>), and the % change.</span>
+<span id="cb47-336"><a href="#cb47-336" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Heterogeneity**: *Q* and its *p*-value, $I^2_{total}$, and how it splits among phylogeny, species, study and effect size (from Task 3).</span>
+<span id="cb47-337"><a href="#cb47-337" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Prediction interval** as % change, and what it means biologically.</span>
+<span id="cb47-338"><a href="#cb47-338" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-339"><a href="#cb47-339" aria-hidden="true" tabindex="-1"></a>Then compare with the example.</span>
+<span id="cb47-340"><a href="#cb47-340" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-341"><a href="#cb47-341" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb47-342"><a href="#cb47-342" aria-hidden="true" tabindex="-1"></a><span class="fu">## 💡 Example write-up</span></span>
+<span id="cb47-343"><a href="#cb47-343" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-344"><a href="#cb47-344" aria-hidden="true" tabindex="-1"></a>::: {.writeup}</span>
+<span id="cb47-345"><a href="#cb47-345" aria-hidden="true" tabindex="-1"></a>**Overall effect of warming.** Across <span class="in">`r model2$k`</span> effect sizes from <span class="in">`r length(unique(contrast_es$study_ID))`</span> studies and <span class="in">`r length(unique(contrast_es$species))`</span> species, experimental warming increased physiological rates by <span class="in">`r sprintf("%.1f", 100 * (exp(model2$b[1]) - 1))`</span>% on average (phylogenetic multilevel meta-analysis: lnRR = <span class="in">`r sprintf("%.3f", model2$b[1])`</span>, 95% CI <span class="in">`r sprintf("%.3f", model2$ci.lb)`</span> to <span class="in">`r sprintf("%.3f", model2$ci.ub)`</span>; *t*~`r model2$ddf`~ = `r sprintf("%.2f", model2$zval)`, *p* `r fmt_p(model2$pval)`). Heterogeneity was high (*Q*~`r model2$k - 1`~ = `r sprintf("%.1f", model2$QE)`, *p* <span class="in">`r fmt_p(model2$QEp)`</span>; $I^2_{total}$ = <span class="in">`r sprintf("%.1f", i2_model2[1])`</span>%). Phylogeny accounted for <span class="in">`r sprintf("%.1f", i2_model2["I2_phylo"])`</span>% of the total variation, non-phylogenetic species differences for <span class="in">`r sprintf("%.1f", i2_model2["I2_species"])`</span>%, between-study differences for <span class="in">`r sprintf("%.1f", i2_model2["I2_study_ID"])`</span>% and within-study differences for <span class="in">`r sprintf("%.1f", i2_model2["I2_es_ID"])`</span>%. Consequently, the 95% prediction interval was wide (<span class="in">`r sprintf("%.0f", 100 * (exp(pred2$pi.lb) - 1))`</span>% to <span class="in">`r sprintf("%.0f", 100 * (exp(pred2$pi.ub) - 1))`</span>%), indicating that warming may decrease rates in some species or contexts and strongly increase them in others (Fig. 2).</span>
+<span id="cb47-346"><a href="#cb47-346" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb47-347"><a href="#cb47-347" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-348"><a href="#cb47-348" aria-hidden="true" tabindex="-1"></a>**Checklist for a good results paragraph:** sample sizes (*k*, studies, species) · estimate on the analysed scale *and* a biologically interpretable scale · 95% CI · test statistic, df and *p* · heterogeneity (*Q*, $I^2$, partitioned) · prediction interval · reference to a figure.</span>
+<span id="cb47-349"><a href="#cb47-349" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb47-350"><a href="#cb47-350" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-351"><a href="#cb47-351" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb47-352"><a href="#cb47-352" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-353"><a href="#cb47-353" aria-hidden="true" tabindex="-1"></a><span class="fu"># Task 5 – Orchard plot of Model 2</span></span>
+<span id="cb47-354"><a href="#cb47-354" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-355"><a href="#cb47-355" aria-hidden="true" tabindex="-1"></a>**Goal:** show the overall result and all the individual effect sizes in one figure.</span>
+<span id="cb47-356"><a href="#cb47-356" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-357"><a href="#cb47-357" aria-hidden="true" tabindex="-1"></a>**What to do:**</span>
+<span id="cb47-358"><a href="#cb47-358" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-359"><a href="#cb47-359" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Use <span class="in">`orchard_plot(model2, mod = "1", group = "study_ID", xlab = "lnRR")`</span>. Here <span class="in">`mod = "1"`</span> means "plot the overall mean" (no moderator), and <span class="in">`group`</span> tells it which column to use when counting studies.</span>
+<span id="cb47-360"><a href="#cb47-360" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Identify the parts of the plot: the **circle** is the mean, the **thick bar** its 95% CI, the **thin bar** the 95% prediction interval, and the **dots** are effect sizes (bigger = more precise). *k* is the number of effect sizes, with the number of studies in brackets.</span>
+<span id="cb47-361"><a href="#cb47-361" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Re-draw it on the % change scale by adding <span class="in">`transfm = "percentr"`</span>.</span>
+<span id="cb47-362"><a href="#cb47-362" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-363"><a href="#cb47-363" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip collapse="true"}</span>
+<span id="cb47-364"><a href="#cb47-364" aria-hidden="true" tabindex="-1"></a><span class="fu">## 💡 Solution</span></span>
+<span id="cb47-367"><a href="#cb47-367" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-368"><a href="#cb47-368" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-orchard-m2</span></span>
+<span id="cb47-369"><a href="#cb47-369" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Orchard plot of Model 2: overall mean lnRR (circle), 95% CI (thick bar), 95% prediction interval (thin bar), and individual effect sizes scaled by precision. k = effect sizes (number of studies in brackets)."</span></span>
+<span id="cb47-370"><a href="#cb47-370" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 3.5</span></span>
+<span id="cb47-371"><a href="#cb47-371" aria-hidden="true" tabindex="-1"></a>orchaRd<span class="sc">::</span><span class="fu">orchard_plot</span>(model2,</span>
+<span id="cb47-372"><a href="#cb47-372" aria-hidden="true" tabindex="-1"></a>                      <span class="at">mod =</span> <span class="st">"1"</span>,               <span class="co"># overall mean (no moderator)</span></span>
+<span id="cb47-373"><a href="#cb47-373" aria-hidden="true" tabindex="-1"></a>                      <span class="at">group =</span> <span class="st">"study_ID"</span>,      <span class="co"># count the number of studies</span></span>
+<span id="cb47-374"><a href="#cb47-374" aria-hidden="true" tabindex="-1"></a>                      <span class="at">xlab =</span> <span class="st">"Log response ratio (lnRR)"</span>,</span>
+<span id="cb47-375"><a href="#cb47-375" aria-hidden="true" tabindex="-1"></a>                      <span class="at">cb =</span> <span class="cn">FALSE</span>)              <span class="co"># use the workshop's red colours</span></span>
+<span id="cb47-376"><a href="#cb47-376" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-377"><a href="#cb47-377" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb47-380"><a href="#cb47-380" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb47-381"><a href="#cb47-381" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-orchard-m2-pct</span></span>
+<span id="cb47-382"><a href="#cb47-382" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "The same plot on the percentage-change scale."</span></span>
+<span id="cb47-383"><a href="#cb47-383" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-height: 3.5</span></span>
+<span id="cb47-384"><a href="#cb47-384" aria-hidden="true" tabindex="-1"></a>orchaRd<span class="sc">::</span><span class="fu">orchard_plot</span>(model2,</span>
+<span id="cb47-385"><a href="#cb47-385" aria-hidden="true" tabindex="-1"></a>                      <span class="at">mod =</span> <span class="st">"1"</span>,</span>
+<span id="cb47-386"><a href="#cb47-386" aria-hidden="true" tabindex="-1"></a>                      <span class="at">group =</span> <span class="st">"study_ID"</span>,</span>
+<span id="cb47-387"><a href="#cb47-387" aria-hidden="true" tabindex="-1"></a>                      <span class="at">xlab =</span> <span class="st">"Change in physiological rate with warming (%)"</span>,</span>
+<span id="cb47-388"><a href="#cb47-388" aria-hidden="true" tabindex="-1"></a>                      <span class="at">transfm =</span> <span class="st">"percentr"</span>,    <span class="co"># back-transform lnRR to % change</span></span>
+<span id="cb47-389"><a href="#cb47-389" aria-hidden="true" tabindex="-1"></a>                      <span class="at">cb =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb47-390"><a href="#cb47-390" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb47-391"><a href="#cb47-391" aria-hidden="true" tabindex="-1"></a>:::</span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer"><div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Meta-analysis in Comparative Physiology · CC BY 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/nicholaswunz/meta-analysis-workshop/blob/main/activities/activity-2-multilevel.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/nicholaswunz/meta-analysis-workshop/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>Built with <a href="https://quarto.org">Quarto</a>, <a href="https://www.metafor-project.org">metafor</a> &amp; <a href="https://daniel1noble.github.io/orchaRd/">orchaRd</a></p>
+</div>
+  </div>
+</footer>
+
+
+</body></html>
